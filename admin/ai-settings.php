@@ -325,7 +325,10 @@ AMA_Admin::render_shell_start(
 						<span><?php esc_html_e( 'Learn from Previous Chat History', 'ai-messenger-automation' ); ?></span>
 						<?php if ( ! empty( $brain_meta['trained_at'] ) ) : ?>
 							<span class="ama-badge badge-success" id="ama-aisettings-brain-badge">
-								<?php printf( esc_html__( '%d msgs learned', 'ai-messenger-automation' ), (int) ( $brain_meta['count'] ?? 0 ) ); ?>
+								<?php
+								/* translators: %d: Number of learned messages. */
+								printf( esc_html__( '%d msgs learned', 'ai-messenger-automation' ), (int) ( $brain_meta['count'] ?? 0 ) );
+								?>
 							</span>
 						<?php else : ?>
 							<span class="ama-badge badge-neutral" id="ama-aisettings-brain-badge"><?php esc_html_e( 'Not learned yet', 'ai-messenger-automation' ); ?></span>

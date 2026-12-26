@@ -220,6 +220,7 @@ class AMA_Gemini_Provider implements AMA_AI_Provider_Interface {
 			// Check for model not found / deprecated error
 			if ( 404 === $code || str_contains( $sanitized_err, 'models/' ) || str_contains( $sanitized_err, 'not found' ) ) {
 				$sanitized_err = sprintf(
+					/* translators: %s: AI model name. */
 					__( 'Model "%s" is not available or not supported on your API plan. Please switch to "gemini-3.8-flash" in AI Settings.', 'ai-messenger-automation' ),
 					esc_html( $model )
 				);
@@ -412,6 +413,7 @@ class AMA_Gemini_Provider implements AMA_AI_Provider_Interface {
 		if ( ! empty( $res['success'] ) ) {
 			return [
 				'success' => true,
+				/* translators: %s: AI model name. */
 				'message' => sprintf( __( 'Google Gemini connection successful! (Model: %s)', 'ai-messenger-automation' ), esc_html( $model ) ),
 			];
 		}

@@ -417,7 +417,8 @@ class AMA_Order_Manager {
 			}
 
 			// Notes
-			$order->add_order_note( sprintf( __( 'Order placed automatically via Ai Bot automation (Draft ID #%d, PSID: %s).', 'ai-messenger-automation' ), $draft_id, $draft['psid'] ) );
+			/* translators: 1: Draft order ID, 2: Customer Facebook PSID. */
+			$order->add_order_note( sprintf( __( 'Order placed automatically via Ai Bot automation (Draft ID #%1$d, PSID: %2$s).', 'ai-messenger-automation' ), $draft_id, $draft['psid'] ) );
 
 			// Recalculate totals
 			$order->calculate_totals();

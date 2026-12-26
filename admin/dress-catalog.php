@@ -52,7 +52,12 @@ AMA_Admin::render_shell_start(
 	</button>
 	<button type="button" class="ama-studio-tab-btn" data-studio-tab="catalog" role="tab" aria-selected="false">
 		<span class="dashicons dashicons-format-image"></span>
-		<span><?php printf( esc_html__( 'Dress Catalog (%d)', 'ai-messenger-automation' ), count( $catalog ) ); ?></span>
+		<span>
+			<?php
+			/* translators: %d: Number of catalog items. */
+			printf( esc_html__( 'Dress Catalog (%d)', 'ai-messenger-automation' ), (int) count( $catalog ) );
+			?>
+		</span>
 	</button>
 </div>
 
@@ -458,6 +463,7 @@ AMA_Admin::render_shell_start(
 				<span class="ama-tag tag-success" id="ama-brain-status-tag">
 					<?php
 					printf(
+						/* translators: 1: Number of messages learned, 2: Number of chats analyzed. */
 						esc_html__( 'Learned (%1$d msgs, %2$d chats)', 'ai-messenger-automation' ),
 						(int) ( $brain_meta['count'] ?? 0 ),
 						(int) ( $brain_meta['conversations_count'] ?? 0 )

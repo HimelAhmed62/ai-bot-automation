@@ -101,7 +101,8 @@ class AMA_Admin {
 			'parent' => 'ama-chatbot-topbar',
 			'id'     => 'ama-chatbot-inbox',
 			'title'  => $needs_human_count > 0
-				? sprintf( esc_html__( 'Live Inbox (%d Needs Human)', 'ai-messenger-automation' ), $needs_human_count )
+				/* translators: %d: Number of conversations needing human attention. */
+				? sprintf( esc_html__( 'Live Inbox (%d Needs Human)', 'ai-messenger-automation' ), absint( $needs_human_count ) )
 				: esc_html__( 'Live Inbox', 'ai-messenger-automation' ),
 			'href'   => admin_url( 'admin.php?page=ama-conversations' ),
 		] );
@@ -843,7 +844,8 @@ class AMA_Admin {
 
 		$res = AMA_Facebook_API::test_connection();
 		if ( ! empty( $res['success'] ) ) {
-			$msg = sprintf( __( 'Connected successfully to Facebook Page "%s" (ID: %s)!', 'ai-messenger-automation' ), esc_html( $res['page_name'] ), esc_html( $res['page_id'] ) );
+			/* translators: 1: Facebook Page name, 2: Facebook Page ID. */
+			$msg = sprintf( __( 'Connected successfully to Facebook Page "%1$s" (ID: %2$s)!', 'ai-messenger-automation' ), esc_html( $res['page_name'] ), esc_html( $res['page_id'] ) );
 			if ( ! empty( $res['notice'] ) ) {
 				$msg .= ' ' . esc_html( $res['notice'] );
 			}
@@ -1027,7 +1029,8 @@ class AMA_Admin {
 
 		if ( ! empty( $res['success'] ) ) {
 			wp_send_json_success( [
-				'message'  => sprintf( __( 'Order #%d created successfully!', 'ai-messenger-automation' ), $res['order_id'] ),
+				/* translators: %d: Created WooCommerce order ID. */
+				'message'  => sprintf( __( 'Order #%d created successfully!', 'ai-messenger-automation' ), absint( $res['order_id'] ) ),
 				'order_id' => $res['order_id'],
 			] );
 		} else {
@@ -1221,17 +1224,34 @@ class AMA_Admin {
 			);
 		}
 
-		$list_sql = "SELECT c.*,
-				(SELECT m.message_text FROM {$table_msg} m WHERE m.conversation_id = c.id ORDER BY m.created_at DESC, m.id DESC LIMIT 1) AS last_msg_text,
-				(SELECT COUNT(*) FROM {$table_msg} m2 WHERE m2.conversation_id = c.id AND m2.direction = 'incoming' AND m2.delivery_status != 'read') AS unread_count
-			 FROM {$table_conv} c
-			 WHERE {$where}
-			 ORDER BY COALESCE(c.last_message_at, c.updated_at) DESC
-			 LIMIT 25";
 		if ( ! empty( $vals ) ) {
-			$list_sql = $wpdb->prepare( $list_sql, $vals );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			$rows = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT c.*,
+						(SELECT m.message_text FROM {$table_msg} m WHERE m.conversation_id = c.id ORDER BY m.created_at DESC, m.id DESC LIMIT 1) AS last_msg_text,
+						(SELECT COUNT(*) FROM {$table_msg} m2 WHERE m2.conversation_id = c.id AND m2.direction = 'incoming' AND m2.delivery_status != 'read') AS unread_count
+					 FROM {$table_conv} c
+					 WHERE {$where}
+					 ORDER BY COALESCE(c.last_message_at, c.updated_at) DESC
+					 LIMIT 25",
+					$vals
+				),
+				ARRAY_A
+			) ?: [];
+		} else {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			$rows = $wpdb->get_results(
+				"SELECT c.*,
+					(SELECT m.message_text FROM {$table_msg} m WHERE m.conversation_id = c.id ORDER BY m.created_at DESC, m.id DESC LIMIT 1) AS last_msg_text,
+					(SELECT COUNT(*) FROM {$table_msg} m2 WHERE m2.conversation_id = c.id AND m2.direction = 'incoming' AND m2.delivery_status != 'read') AS unread_count
+				 FROM {$table_conv} c
+				 WHERE {$where}
+				 ORDER BY COALESCE(c.last_message_at, c.updated_at) DESC
+				 LIMIT 25",
+				ARRAY_A
+			) ?: [];
 		}
-		$rows = $wpdb->get_results( $list_sql, ARRAY_A ) ?: [];
 
 		$conversations = [];
 		foreach ( $rows as $r ) {
@@ -1286,12 +1306,13 @@ class AMA_Admin {
 
 		// Live counts for filter pills (scoped to the active day/date filter)
 		$count_for_filter = function ( string $mode ) use ( $wpdb, $table_conv, $day, $custom_date ): int {
-			$fp  = self::build_conversation_filter_where( $mode, $day, $custom_date );
-			$sql = "SELECT COUNT(*) FROM {$table_conv} c WHERE {$fp['where']}";
+			$fp = self::build_conversation_filter_where( $mode, $day, $custom_date );
 			if ( ! empty( $fp['vals'] ) ) {
-				$sql = $wpdb->prepare( $sql, $fp['vals'] );
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+				return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table_conv} c WHERE {$fp['where']}", $fp['vals'] ) );
 			}
-			return (int) $wpdb->get_var( $sql );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table_conv} c WHERE {$fp['where']}" );
 		};
 
 		$counts = [
@@ -1560,6 +1581,7 @@ class AMA_Admin {
 		wp_send_json_success( [
 			'order_id'    => $order_id,
 			'wc_edit_url' => admin_url( 'post.php?post=' . $order_id . '&action=edit' ),
+			/* translators: %d: Created WooCommerce order ID. */
 			'message'     => sprintf( __( 'WooCommerce Order #%d created successfully!', 'ai-messenger-automation' ), $order_id ),
 		] );
 	}
@@ -1592,6 +1614,7 @@ class AMA_Admin {
 			'analyzed'  => $analyzed,
 			'extracted' => $extracted,
 			'message'   => sprintf(
+				/* translators: 1: Conversations analyzed count, 2: Manual orders extracted count. */
 				__( 'Analyzed %1$d conversation(s) and extracted %2$d manual order(s).', 'ai-messenger-automation' ),
 				$analyzed,
 				$extracted
@@ -1692,7 +1715,8 @@ class AMA_Admin {
 		wp_send_json_success( [
 			'items'   => $added_items,
 			'count'   => count( $catalog ),
-			'message' => sprintf( __( '%d design(s) uploaded & trained under %s!', 'ai-messenger-automation' ), count( $added_items ), $dress_type ),
+			/* translators: 1: Number of designs uploaded, 2: Dress category type name. */
+			'message' => sprintf( __( '%1$d design(s) uploaded & trained under %2$s!', 'ai-messenger-automation' ), count( $added_items ), $dress_type ),
 		] );
 	}
 
@@ -1934,6 +1958,7 @@ class AMA_Admin {
 		wp_send_json_success( [
 			'types'    => $types,
 			'new_type' => $new_type,
+			/* translators: %s: Added dress type name. */
 			'message'  => sprintf( __( 'Dress type "%s" added!', 'ai-messenger-automation' ), $new_type ),
 		] );
 	}
@@ -1975,11 +2000,13 @@ class AMA_Admin {
 			$vals[]     = $date_to . ' 23:59:59';
 		}
 
-		$query_sql = "SELECT id, psid FROM {$table_conv} WHERE {$where_sql} ORDER BY id DESC";
 		if ( ! empty( $vals ) ) {
-			$query_sql = $wpdb->prepare( $query_sql, $vals );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			$all_convs = $wpdb->get_results( $wpdb->prepare( "SELECT id, psid FROM {$table_conv} WHERE {$where_sql} ORDER BY id DESC", $vals ), ARRAY_A ) ?: [];
+		} else {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			$all_convs = $wpdb->get_results( "SELECT id, psid FROM {$table_conv} WHERE {$where_sql} ORDER BY id DESC", ARRAY_A ) ?: [];
 		}
-		$all_convs = $wpdb->get_results( $query_sql, ARRAY_A ) ?: [];
 
 		$sent_count   = 0;
 		$failed_count = 0;
@@ -2013,6 +2040,7 @@ class AMA_Admin {
 			'sent'    => $sent_count,
 			'failed'  => $failed_count,
 			'message' => sprintf(
+				/* translators: 1: Successfully sent count, 2: Failed send count. */
 				__( 'Broadcast complete: Sent to %1$d non-ordered customer(s), %2$d failed.', 'ai-messenger-automation' ),
 				$sent_count,
 				$failed_count
@@ -2106,7 +2134,8 @@ class AMA_Admin {
 			'synced'  => $res['synced'],
 			'total'   => $res['total'],
 			'message' => sprintf(
-				__( 'Synced %1$d WooCommerce product(s) into AI Dress Catalog!', 'ai-messenger-automation' ),
+				/* translators: %d: Number of WooCommerce products synced. */
+				__( 'Synced %d WooCommerce product(s) into AI Dress Catalog!', 'ai-messenger-automation' ),
 				$res['synced']
 			),
 		] );

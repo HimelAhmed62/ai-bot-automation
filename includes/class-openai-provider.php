@@ -133,6 +133,7 @@ class AMA_OpenAI_Provider implements AMA_AI_Provider_Interface {
 		if ( ! empty( $res['success'] ) ) {
 			return [
 				'success' => true,
+				/* translators: %s: OpenAI model name. */
 				'message' => sprintf( __( 'OpenAI connection successful! (Model: %s)', 'ai-messenger-automation' ), esc_html( $model ) ),
 			];
 		}

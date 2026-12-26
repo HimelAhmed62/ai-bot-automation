@@ -167,10 +167,11 @@ AMA_Admin::render_shell_start(
 				<?php
 				if ( $total_rows > 0 ) {
 					printf(
+						/* translators: 1: Start record index, 2: End record index, 3: Total records count. */
 						esc_html__( 'Showing %1$d–%2$d of %3$d record(s) (20 per page)', 'ai-messenger-automation' ),
-						$offset + 1,
-						min( $offset + $per_page, $total_rows ),
-						$total_rows
+						absint( $offset + 1 ),
+						absint( min( $offset + $per_page, $total_rows ) ),
+						absint( $total_rows )
 					);
 				} else {
 					esc_html_e( 'No log records found matching the filter.', 'ai-messenger-automation' );
@@ -241,7 +242,10 @@ AMA_Admin::render_shell_start(
 				?>
 				<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--dd-border-soft); margin-top: 12px;">
 					<span class="ama-cell-muted">
-						<?php printf( esc_html__( 'Page %1$d of %2$d', 'ai-messenger-automation' ), $current_page, $total_pages ); ?>
+						<?php
+						/* translators: 1: Current page number, 2: Total pages count. */
+						printf( esc_html__( 'Page %1$d of %2$d', 'ai-messenger-automation' ), absint( $current_page ), absint( $total_pages ) );
+						?>
 					</span>
 					<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
 						<?php if ( $current_page > 1 ) : ?>

@@ -177,7 +177,12 @@ AMA_Admin::render_shell_start(
 			<span class="dd-kpi-value"><?php echo esc_html( number_format_i18n( $filtered_count ) ); ?></span>
 			<span class="dd-kpi-badge is-info"><?php esc_html_e( 'matched', 'ai-messenger-automation' ); ?></span>
 		</div>
-		<div class="dd-kpi-sub"><?php printf( esc_html__( 'Out of %d total non-ordered contacts', 'ai-messenger-automation' ), $non_ordered_count ); ?></div>
+		<div class="dd-kpi-sub">
+			<?php
+			/* translators: %d: Total non-ordered contacts count. */
+			printf( esc_html__( 'Out of %d total non-ordered contacts', 'ai-messenger-automation' ), absint( $non_ordered_count ) );
+			?>
+		</div>
 	</div>
 
 	<div class="dd-kpi-card is-cyan">
@@ -205,7 +210,12 @@ AMA_Admin::render_shell_start(
 			<span class="dd-kpi-value"><?php echo esc_html( number_format_i18n( $sent_total_filtered ) ); ?></span>
 			<span class="dd-kpi-badge is-up"><?php esc_html_e( 'delivered', 'ai-messenger-automation' ); ?></span>
 		</div>
-		<div class="dd-kpi-sub"><?php printf( esc_html__( 'All-time broadcast sent: %d', 'ai-messenger-automation' ), $sent_total_all_time ); ?></div>
+		<div class="dd-kpi-sub">
+			<?php
+			/* translators: %d: Total all-time broadcast messages sent. */
+			printf( esc_html__( 'All-time broadcast sent: %d', 'ai-messenger-automation' ), absint( $sent_total_all_time ) );
+			?>
+		</div>
 	</div>
 
 	<div class="dd-kpi-card is-amber">
@@ -248,14 +258,22 @@ AMA_Admin::render_shell_start(
 				<label for="broadcast_message"><strong><?php esc_html_e( 'Message Content', 'ai-messenger-automation' ); ?></strong></label>
 				<textarea id="broadcast_message" name="message" rows="4" required placeholder="<?php esc_attr_e( 'Write your follow-up, promotional, or custom message...', 'ai-messenger-automation' ); ?>">আসসালামু আলাইকুম! আমাদের বাচ্চাদের ড্রেস কালেকশন থেকে আপনার পছন্দের ড্রেসটি কি এখনো অর্ডার করতে চান? অর্ডার করতে চাইলে বা সাইজ/কালার জানতে রিপ্লাই দিন, আমরা সাহায্য করছি! 😊</textarea>
 				<p class="description">
-					<?php printf( esc_html__( 'Currently %d non-ordered customer(s) match the selected audience filter below. Ordered customers are always excluded automatically.', 'ai-messenger-automation' ), $filtered_count ); ?>
+					<?php
+					/* translators: %d: Matching non-ordered customers count. */
+					printf( esc_html__( 'Currently %d non-ordered customer(s) match the selected audience filter below. Ordered customers are always excluded automatically.', 'ai-messenger-automation' ), absint( $filtered_count ) );
+					?>
 				</p>
 			</div>
 
 			<div class="ama-form-actions ama-buttons-row">
 				<button type="button" class="ama-btn ama-btn-coral" id="btn-open-broadcast-modal" <?php echo $non_ordered_count === 0 ? 'disabled' : ''; ?>>
 					<span class="dashicons dashicons-controls-play"></span>
-					<span><?php printf( esc_html__( 'Select Dates & Send (%d)', 'ai-messenger-automation' ), $filtered_count ); ?></span>
+					<span>
+						<?php
+						/* translators: %d: Matching recipients count. */
+						printf( esc_html__( 'Select Dates & Send (%d)', 'ai-messenger-automation' ), absint( $filtered_count ) );
+						?>
+					</span>
 				</button>
 				<span class="spinner" id="broadcast-spinner"></span>
 			</div>
@@ -275,7 +293,10 @@ AMA_Admin::render_shell_start(
 			<p class="ama-panel-sub"><?php esc_html_e( 'See exactly how many customers received a broadcast on each date without repeating full message texts.', 'ai-messenger-automation' ); ?></p>
 		</div>
 		<span class="dd-kpi-badge is-up" style="font-size: 12px; padding: 6px 12px;">
-			<?php printf( esc_html__( 'Total Sent: %d', 'ai-messenger-automation' ), $sent_total_filtered ); ?>
+			<?php
+			/* translators: %d: Total sent broadcast messages in selected period. */
+			printf( esc_html__( 'Total Sent: %d', 'ai-messenger-automation' ), absint( $sent_total_filtered ) );
+			?>
 		</span>
 	</div>
 
@@ -395,7 +416,10 @@ AMA_Admin::render_shell_start(
 
 				<div class="ama-alert-strip is-healthy" style="margin-bottom: 16px;">
 					<span id="ama-broadcast-target-summary">
-						<?php printf( esc_html__( 'Recipients matching selection: %d non-ordered customer(s)', 'ai-messenger-automation' ), $filtered_count ); ?>
+						<?php
+						/* translators: %d: Matching non-ordered recipients count. */
+						printf( esc_html__( 'Recipients matching selection: %d non-ordered customer(s)', 'ai-messenger-automation' ), absint( $filtered_count ) );
+						?>
 					</span>
 				</div>
 
@@ -447,10 +471,11 @@ AMA_Admin::render_shell_start(
 				<?php
 				if ( $filtered_count > 0 ) {
 					printf(
+						/* translators: 1: Start item index, 2: End item index, 3: Total filtered customers. */
 						esc_html__( 'Showing %1$d–%2$d of %3$d customer(s) (20 per page)', 'ai-messenger-automation' ),
-						$offset + 1,
-						min( $offset + $per_page, $filtered_count ),
-						$filtered_count
+						absint( $offset + 1 ),
+						absint( min( $offset + $per_page, $filtered_count ) ),
+						absint( $filtered_count )
 					);
 				} else {
 					esc_html_e( 'No customers match this date range.', 'ai-messenger-automation' );
@@ -536,7 +561,10 @@ AMA_Admin::render_shell_start(
 			<?php if ( $total_pages > 1 ) : ?>
 				<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--dd-border-soft); margin-top: 12px;">
 					<span class="ama-cell-muted">
-						<?php printf( esc_html__( 'Page %1$d of %2$d', 'ai-messenger-automation' ), $paged, $total_pages ); ?>
+						<?php
+						/* translators: 1: Current page number, 2: Total pages count. */
+						printf( esc_html__( 'Page %1$d of %2$d', 'ai-messenger-automation' ), absint( $paged ), absint( $total_pages ) );
+						?>
 					</span>
 					<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
 						<?php if ( $paged > 1 ) : ?>

@@ -199,7 +199,9 @@ class AMA_AI_Engine {
 		}
 
 		$id_placeholders = implode( ',', array_fill( 0, count( $human_conv_ids ), '%d' ) );
-		$query_args      = array_merge( $human_conv_ids, [ $limit ] );
+		$like_attach     = $wpdb->esc_like( '[Attachment' ) . '%';
+		$like_cust_sent  = $wpdb->esc_like( '[Customer sent' ) . '%';
+		$query_args      = array_merge( $human_conv_ids, [ $like_attach, $like_cust_sent, $limit ] );
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
@@ -208,7 +210,7 @@ class AMA_AI_Engine {
 				 WHERE conversation_id IN ({$id_placeholders})
 				   AND sender_type IN ('customer', 'human_agent')
 				   AND message_text IS NOT NULL AND message_text != ''
-				   AND message_text NOT LIKE '[Attachment%' AND message_text NOT LIKE '[Customer sent%'
+				   AND message_text NOT LIKE %s AND message_text NOT LIKE %s
 				 ORDER BY created_at DESC, id DESC
 				 LIMIT %d",
 				$query_args
@@ -342,7 +344,9 @@ class AMA_AI_Engine {
 			'human_replies_count' => $human_replies_count,
 			'trained_at'          => $trained_at,
 			'message'             => $used_fallback
+				/* translators: 1: Total messages analyzed, 2: Admin replies count, 3: Number of chats analyzed. */
 				? sprintf( __( 'Learned locally from %1$d messages (%2$d your replies) across %3$d chats!', 'ai-messenger-automation' ), $count, $human_replies_count, $conv_count )
+				/* translators: 1: Total messages analyzed, 2: Admin replies count, 3: Number of chats analyzed. */
 				: sprintf( __( 'AI Brain learned from %1$d messages (%2$d your replies) across %3$d chats (prices excluded)!', 'ai-messenger-automation' ), $count, $human_replies_count, $conv_count ),
 		];
 	}

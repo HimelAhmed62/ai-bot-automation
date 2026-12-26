@@ -34,11 +34,13 @@ if ( ! empty( $search ) ) {
 
 $where_sql = implode( ' AND ', $where );
 
-$count_sql = "SELECT COUNT(*) FROM {$table_conv} c WHERE {$where_sql}";
 if ( ! empty( $vals ) ) {
-	$count_sql = $wpdb->prepare( $count_sql, $vals );
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+	$total_rows = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table_conv} c WHERE {$where_sql}", $vals ) );
+} else {
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+	$total_rows = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table_conv} c WHERE {$where_sql}" );
 }
-$total_rows  = (int) $wpdb->get_var( $count_sql );
 $total_pages = ceil( $total_rows / $per_page );
 
 // Counts for filter pills (respecting active day/date filter)
@@ -47,11 +49,12 @@ $day_where_sql  = $day_only_parts['where'];
 $day_vals       = $day_only_parts['vals'];
 
 $count_with_day = function( string $extra_sql ) use ( $wpdb, $table_conv, $day_where_sql, $day_vals ): int {
-	$sql = "SELECT COUNT(*) FROM {$table_conv} c WHERE {$day_where_sql} AND {$extra_sql}";
 	if ( ! empty( $day_vals ) ) {
-		$sql = $wpdb->prepare( $sql, $day_vals );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table_conv} c WHERE {$day_where_sql} AND {$extra_sql}", $day_vals ) );
 	}
-	return (int) $wpdb->get_var( $sql );
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+	return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table_conv} c WHERE {$day_where_sql} AND {$extra_sql}" );
 };
 
 $all_count         = $count_with_day( '1=1' );
@@ -61,16 +64,22 @@ $ai_count          = max( 0, $all_count - $human_count );
 $table_drafts   = $wpdb->prefix . 'ama_order_drafts';
 $pipeline_count = $count_with_day( "(c.current_state IN ('PRODUCT_SELECTED','COLLECTING_NAME','COLLECTING_PHONE','COLLECTING_ADDRESS','COLLECTING_ORDER_DETAILS','ORDER_REVIEW','AWAITING_CONFIRMATION','ORDER_CREATED') OR EXISTS (SELECT 1 FROM {$table_drafts} d WHERE d.conversation_id = c.id AND d.status != 'cancelled'))" );
 
-$query_sql = "SELECT c.*,
-	(SELECT m.message_text FROM {$table_msg} m WHERE m.conversation_id = c.id ORDER BY m.created_at DESC, m.id DESC LIMIT 1) AS last_msg_text,
-	(SELECT m.sender_type FROM {$table_msg} m WHERE m.conversation_id = c.id ORDER BY m.created_at DESC, m.id DESC LIMIT 1) AS last_sender,
-	(SELECT COUNT(*) FROM {$table_msg} m2 WHERE m2.conversation_id = c.id AND m2.direction = 'incoming' AND m2.delivery_status != 'read') AS unread_count
-	FROM {$table_conv} c
-	WHERE {$where_sql}
-	ORDER BY COALESCE(c.last_message_at, c.updated_at) DESC
-	LIMIT %d OFFSET %d";
 $query_vals    = array_merge( $vals, [ $per_page, $offset ] );
-$conversations = $wpdb->get_results( $wpdb->prepare( $query_sql, $query_vals ), ARRAY_A ) ?: [];
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+$conversations = $wpdb->get_results(
+	$wpdb->prepare(
+		"SELECT c.*,
+		(SELECT m.message_text FROM {$table_msg} m WHERE m.conversation_id = c.id ORDER BY m.created_at DESC, m.id DESC LIMIT 1) AS last_msg_text,
+		(SELECT m.sender_type FROM {$table_msg} m WHERE m.conversation_id = c.id ORDER BY m.created_at DESC, m.id DESC LIMIT 1) AS last_sender,
+		(SELECT COUNT(*) FROM {$table_msg} m2 WHERE m2.conversation_id = c.id AND m2.direction = 'incoming' AND m2.delivery_status != 'read') AS unread_count
+		FROM {$table_conv} c
+		WHERE {$where_sql}
+		ORDER BY COALESCE(c.last_message_at, c.updated_at) DESC
+		LIMIT %d OFFSET %d",
+		$query_vals
+	),
+	ARRAY_A
+) ?: [];
 
 ob_start();
 AMA_Admin::render_auto_reply_toggle();
@@ -116,20 +125,37 @@ AMA_Admin::render_shell_start(
 			?>
 			<div class="ama-inbox-pills">
 				<a href="<?php echo esc_url( $pill_url( 'all' ) ); ?>" data-filter-pill="all" class="ama-pill <?php echo 'all' === $filter ? 'active' : ''; ?>">
-					<?php printf( esc_html__( 'All (%d)', 'ai-messenger-automation' ), $all_count ); ?>
+					<?php
+					/* translators: %d: Total conversations count. */
+					printf( esc_html__( 'All (%d)', 'ai-messenger-automation' ), absint( $all_count ) );
+					?>
 				</a>
 				<a href="<?php echo esc_url( $pill_url( 'ai' ) ); ?>" data-filter-pill="ai" class="ama-pill <?php echo 'ai' === $filter ? 'active' : ''; ?>">
-					<?php printf( esc_html__( 'AI (%d)', 'ai-messenger-automation' ), $ai_count ); ?>
+					<?php
+					/* translators: %d: AI-handled conversations count. */
+					printf( esc_html__( 'AI (%d)', 'ai-messenger-automation' ), absint( $ai_count ) );
+					?>
 				</a>
 				<a href="<?php echo esc_url( $pill_url( 'needs_human' ) ); ?>" data-filter-pill="needs_human" class="ama-pill <?php echo 'needs_human' === $filter ? 'active' : ''; ?> <?php echo $needs_human_count > 0 ? 'ama-blink-tab' : ''; ?>">
 					<?php if ( $needs_human_count > 0 ) : ?><span class="ama-blink-dot" aria-hidden="true"></span><?php endif; ?>
-					<span class="ama-pill-label"><?php printf( esc_html__( 'Needs Human (%d)', 'ai-messenger-automation' ), $needs_human_count ); ?></span>
+					<span class="ama-pill-label">
+						<?php
+						/* translators: %d: Conversations needing human attention. */
+						printf( esc_html__( 'Needs Human (%d)', 'ai-messenger-automation' ), absint( $needs_human_count ) );
+						?>
+					</span>
 				</a>
 				<a href="<?php echo esc_url( $pill_url( 'human' ) ); ?>" data-filter-pill="human" class="ama-pill <?php echo 'human' === $filter ? 'active' : ''; ?>">
-					<?php printf( esc_html__( 'Human (%d)', 'ai-messenger-automation' ), $human_count ); ?>
+					<?php
+					/* translators: %d: Human-handled conversations count. */
+					printf( esc_html__( 'Human (%d)', 'ai-messenger-automation' ), absint( $human_count ) );
+					?>
 				</a>
 				<a href="<?php echo esc_url( $pill_url( 'pipeline' ) ); ?>" data-filter-pill="pipeline" class="ama-pill <?php echo 'pipeline' === $filter ? 'active' : ''; ?>">
-					<?php printf( esc_html__( 'Order Pipeline (%d)', 'ai-messenger-automation' ), $pipeline_count ); ?>
+					<?php
+					/* translators: %d: Order pipeline conversations count. */
+					printf( esc_html__( 'Order Pipeline (%d)', 'ai-messenger-automation' ), absint( $pipeline_count ) );
+					?>
 				</a>
 			</div>
 
@@ -202,14 +228,14 @@ AMA_Admin::render_shell_start(
 		<?php if ( $total_pages > 1 ) : ?>
 			<div class="ama-inbox-pagination">
 				<?php
-				echo paginate_links( [
+				echo wp_kses_post( paginate_links( [
 					'base'      => add_query_arg( 'paged', '%#%' ),
 					'format'    => '',
 					'prev_text' => '&laquo;',
 					'next_text' => '&raquo;',
 					'total'     => $total_pages,
 					'current'   => $current_page,
-				] );
+				] ) );
 				?>
 			</div>
 		<?php endif; ?>

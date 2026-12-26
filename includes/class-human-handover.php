@@ -63,6 +63,7 @@ class AMA_Human_Handover {
 			$conv_row = $wpdb->get_row( $wpdb->prepare( "SELECT psid FROM {$table} WHERE id = %d", $conversation_id ), ARRAY_A );
 			if ( ! empty( $conv_row['psid'] ) && class_exists( 'AMA_Conversation_Manager' ) ) {
 				$note_text = sprintf(
+					/* translators: %s: Handover reason text. */
 					__( '🤖 AI Handover Notice: I chatted up to this point and paused because "%s". Please continue this conversation.', 'ai-messenger-automation' ),
 					sanitize_text_field( $reason )
 				);

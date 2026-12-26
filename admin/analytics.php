@@ -179,7 +179,8 @@ $topbar_actions = ob_get_clean();
 AMA_Admin::render_shell_start(
 	'analytics',
 	__( 'Analytics & Reports', 'ai-messenger-automation' ),
-	sprintf( __( 'Daily individual customers chatted, replies, and confirmed orders (Last %d days)', 'ai-messenger-automation' ), $days ),
+	/* translators: %d: Number of days in report period. */
+	sprintf( __( 'Daily individual customers chatted, replies, and confirmed orders (Last %d days)', 'ai-messenger-automation' ), absint( $days ) ),
 	$topbar_actions
 );
 ?>
@@ -189,25 +190,45 @@ AMA_Admin::render_shell_start(
 	<div class="ama-kpi-card accent-coral">
 		<div class="ama-kpi-label"><?php esc_html_e( 'Individual Customers', 'ai-messenger-automation' ); ?></div>
 		<div class="ama-kpi-value"><?php echo esc_html( number_format_i18n( $total_unique_customers_period ) ); ?></div>
-		<div class="ama-kpi-sub"><?php printf( esc_html__( 'Today: %1$d | Msgs: %2$s', 'ai-messenger-automation' ), (int) $today_row['unique_customers'], number_format_i18n( $sum_incoming ) ); ?></div>
+		<div class="ama-kpi-sub">
+			<?php
+			/* translators: 1: Today's unique customer count, 2: Total incoming messages formatted. */
+			printf( esc_html__( 'Today: %1$d | Msgs: %2$s', 'ai-messenger-automation' ), (int) $today_row['unique_customers'], esc_html( number_format_i18n( $sum_incoming ) ) );
+			?>
+		</div>
 	</div>
 
 	<div class="ama-kpi-card">
 		<div class="ama-kpi-label"><?php esc_html_e( 'Outgoing Replies', 'ai-messenger-automation' ); ?></div>
 		<div class="ama-kpi-value text-coral"><?php echo esc_html( number_format_i18n( $sum_ai + $sum_human ) ); ?></div>
-		<div class="ama-kpi-sub"><?php printf( esc_html__( 'AI: %1$d | Agent: %2$d', 'ai-messenger-automation' ), $sum_ai, $sum_human ); ?></div>
+		<div class="ama-kpi-sub">
+			<?php
+			/* translators: 1: AI replies count, 2: Human agent replies count. */
+			printf( esc_html__( 'AI: %1$d | Agent: %2$d', 'ai-messenger-automation' ), absint( $sum_ai ), absint( $sum_human ) );
+			?>
+		</div>
 	</div>
 
 	<div class="ama-kpi-card">
 		<div class="ama-kpi-label"><?php esc_html_e( 'New Customers', 'ai-messenger-automation' ); ?></div>
 		<div class="ama-kpi-value"><?php echo esc_html( number_format_i18n( $sum_new_conv ) ); ?></div>
-		<div class="ama-kpi-sub"><?php printf( esc_html__( 'Last %d days', 'ai-messenger-automation' ), $days ); ?></div>
+		<div class="ama-kpi-sub">
+			<?php
+			/* translators: %d: Number of days. */
+			printf( esc_html__( 'Last %d days', 'ai-messenger-automation' ), absint( $days ) );
+			?>
+		</div>
 	</div>
 
 	<div class="ama-kpi-card accent-gold">
 		<div class="ama-kpi-label"><?php esc_html_e( 'Confirmed Orders', 'ai-messenger-automation' ); ?></div>
 		<div class="ama-kpi-value"><?php echo esc_html( number_format_i18n( $total_confirmed ) ); ?></div>
-		<div class="ama-kpi-sub"><?php printf( esc_html__( 'Today: %1$d | AI: %2$d | Manual: %3$d', 'ai-messenger-automation' ), (int) $today_row['confirmed'], $sum_placed, $sum_manual ); ?></div>
+		<div class="ama-kpi-sub">
+			<?php
+			/* translators: 1: Today's confirmed orders, 2: AI placed orders, 3: Manual orders. */
+			printf( esc_html__( 'Today: %1$d | AI: %2$d | Manual: %3$d', 'ai-messenger-automation' ), (int) $today_row['confirmed'], absint( $sum_placed ), absint( $sum_manual ) );
+			?>
+		</div>
 	</div>
 
 	<div class="ama-kpi-card">
@@ -278,10 +299,11 @@ $analytics_url = admin_url( 'admin.php?page=ama-analytics' );
 			<p class="ama-panel-sub">
 				<?php
 				printf(
+					/* translators: 1: Start date index, 2: End date index, 3: Total dates count. */
 					esc_html__( 'Showing %1$d–%2$d of %3$d date(s) (10 per page)', 'ai-messenger-automation' ),
-					$bd_total > 0 ? $bd_offset + 1 : 0,
-					min( $bd_offset + $bd_per_page, $bd_total ),
-					$bd_total
+					absint( $bd_total > 0 ? $bd_offset + 1 : 0 ),
+					absint( min( $bd_offset + $bd_per_page, $bd_total ) ),
+					absint( $bd_total )
 				);
 				?>
 			</p>
@@ -353,7 +375,10 @@ $analytics_url = admin_url( 'admin.php?page=ama-analytics' );
 			?>
 			<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--dd-border-soft); margin-top: 12px;">
 				<span class="ama-cell-muted">
-					<?php printf( esc_html__( 'Page %1$d of %2$d', 'ai-messenger-automation' ), $bd_paged, $bd_total_pg ); ?>
+					<?php
+					/* translators: 1: Current page number, 2: Total pages count. */
+					printf( esc_html__( 'Page %1$d of %2$d', 'ai-messenger-automation' ), absint( $bd_paged ), absint( $bd_total_pg ) );
+					?>
 				</span>
 				<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
 					<?php if ( $bd_paged > 1 ) : ?>

@@ -3,7 +3,7 @@
  * Plugin Name:       AI Bot Automation by Himel
  * Plugin URI:        https://github.com/HimelAhmed62
  * Description:       Intelligent, self-contained Facebook Messenger automation for WooCommerce powered by Google Gemini, OpenAI and Ollama. Collects orders and creates them with explicit customer confirmation.
- * Version:           2.2.4
+ * Version:           2.2.5
  * Author:            Himel Ahmed
  * Author URI:        https://github.com/HimelAhmed62
  * License:           GPL v2 or later
@@ -21,7 +21,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // Plugin Constants
-define( 'AMA_VERSION', '2.2.4' );
+define( 'AMA_VERSION', '2.2.5' );
 define( 'AMA_PLUGIN_FILE', __FILE__ );
 define( 'AMA_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AMA_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

@@ -50,16 +50,18 @@ if ( ! empty( $search ) ) {
 }
 
 $where_sql  = implode( ' AND ', $where );
-$count_sql  = "SELECT COUNT(*) FROM {$table_drafts} WHERE {$where_sql}";
 if ( ! empty( $vals ) ) {
-	$count_sql = $wpdb->prepare( $count_sql, $vals );
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+	$total_rows = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table_drafts} WHERE {$where_sql}", $vals ) );
+} else {
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+	$total_rows = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table_drafts} WHERE {$where_sql}" );
 }
-$total_rows  = (int) $wpdb->get_var( $count_sql );
 $total_pages = ceil( $total_rows / $per_page );
 
-$query_sql  = "SELECT * FROM {$table_drafts} WHERE {$where_sql} ORDER BY id DESC LIMIT %d OFFSET %d";
 $query_vals = array_merge( $vals, [ $per_page, $offset ] );
-$drafts     = $wpdb->get_results( $wpdb->prepare( $query_sql, $query_vals ), ARRAY_A ) ?: [];
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+$drafts = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table_drafts} WHERE {$where_sql} ORDER BY id DESC LIMIT %d OFFSET %d", $query_vals ), ARRAY_A ) ?: [];
 ob_start();
 AMA_Admin::render_auto_reply_toggle();
 ?>
@@ -85,7 +87,12 @@ AMA_Admin::render_shell_start(
 	<div class="ama-table-toolbar">
 		<div class="ama-filter-pills">
 			<a href="<?php echo esc_url( admin_url( 'admin.php?page=ama-orders' ) ); ?>" class="ama-pill <?php echo 'all' === $status_filter ? 'active' : ''; ?>" style="text-decoration:none;"><?php esc_html_e( 'All', 'ai-messenger-automation' ); ?> (<?php echo esc_html( $total_rows ); ?>)</a>
-			<a href="<?php echo esc_url( admin_url( 'admin.php?page=ama-orders&status=manual_extracted' ) ); ?>" class="ama-pill <?php echo 'manual_extracted' === $status_filter ? 'active' : ''; ?>" style="text-decoration:none;"><?php printf( esc_html__( 'Manual Orders (Chat) (%d)', 'ai-messenger-automation' ), $manual_count ); ?></a>
+			<a href="<?php echo esc_url( admin_url( 'admin.php?page=ama-orders&status=manual_extracted' ) ); ?>" class="ama-pill <?php echo 'manual_extracted' === $status_filter ? 'active' : ''; ?>" style="text-decoration:none;">
+				<?php
+				/* translators: %d: Number of manually extracted orders. */
+				printf( esc_html__( 'Manual Orders (Chat) (%d)', 'ai-messenger-automation' ), absint( $manual_count ) );
+				?>
+			</a>
 			<a href="<?php echo esc_url( admin_url( 'admin.php?page=ama-orders&status=placed' ) ); ?>" class="ama-pill <?php echo 'placed' === $status_filter ? 'active' : ''; ?>" style="text-decoration:none;"><?php esc_html_e( 'Placed (WooCommerce)', 'ai-messenger-automation' ); ?></a>
 			<a href="<?php echo esc_url( admin_url( 'admin.php?page=ama-orders&status=awaiting_confirmation' ) ); ?>" class="ama-pill <?php echo 'awaiting_confirmation' === $status_filter ? 'active' : ''; ?>" style="text-decoration:none;"><?php esc_html_e( 'Awaiting Confirmation', 'ai-messenger-automation' ); ?></a>
 			<a href="<?php echo esc_url( admin_url( 'admin.php?page=ama-orders&status=failed' ) ); ?>" class="ama-pill <?php echo 'failed' === $status_filter ? 'active' : ''; ?>" style="text-decoration:none;"><?php esc_html_e( 'Failed', 'ai-messenger-automation' ); ?></a>
@@ -158,7 +165,12 @@ AMA_Admin::render_shell_start(
 								</td>
 								<td>
 									<strong><?php echo esc_html( $d['currency'] . ' ' . number_format( (float) $d['total'], 2 ) ); ?></strong>
-									<div class="text-xs text-muted"><?php printf( esc_html__( 'Shipping: %s', 'ai-messenger-automation' ), esc_html( number_format( (float) $d['shipping_cost'], 2 ) ) ); ?></div>
+									<div class="text-xs text-muted">
+										<?php
+										/* translators: %s: Formatted shipping cost. */
+										printf( esc_html__( 'Shipping: %s', 'ai-messenger-automation' ), esc_html( number_format( (float) $d['shipping_cost'], 2 ) ) );
+										?>
+									</div>
 								</td>
 								<td>
 									<span class="ama-badge <?php echo esc_attr( $badge_class ); ?>"><?php echo esc_html( $status_label ); ?></span>
@@ -203,14 +215,14 @@ AMA_Admin::render_shell_start(
 			<div class="tablenav">
 				<div class="tablenav-pages">
 					<?php
-					echo paginate_links( [
+					echo wp_kses_post( paginate_links( [
 						'base'      => add_query_arg( 'paged', '%#%' ),
 						'format'    => '',
 						'prev_text' => '&laquo;',
 						'next_text' => '&raquo;',
 						'total'     => $total_pages,
 						'current'   => $current_page,
-					] );
+					] ) );
 					?>
 				</div>
 			</div>

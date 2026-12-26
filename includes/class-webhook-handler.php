@@ -69,7 +69,7 @@ class AMA_Webhook_Handler {
 			status_header( 200 );
 			header( 'Content-Type: text/plain; charset=utf-8' );
 			header( 'X-Content-Type-Options: nosniff' );
-			echo sanitize_text_field( (string) $challenge );
+			echo esc_html( sanitize_text_field( (string) $challenge ) );
 			exit;
 		}
 
@@ -445,31 +445,41 @@ class AMA_Webhook_Handler {
 		$msg_table = $wpdb->prefix . 'ama_messages';
 		$dup_id    = null;
 		if ( '[Attachment sent]' !== $text ) {
-			$dup_id = $wpdb->get_var(
+			$like_human = $wpdb->esc_like( 'human_' ) . '%';
+			$like_ai    = $wpdb->esc_like( 'ai_' ) . '%';
+			$dup_id     = $wpdb->get_var(
 				$wpdb->prepare(
 					"SELECT id FROM {$msg_table}
 					 WHERE conversation_id = %d
 					   AND direction = 'outgoing'
 					   AND message_text = %s
-					   AND (mid IS NULL OR mid = '' OR mid LIKE 'human_%%' OR mid LIKE 'ai_%%')
+					   AND (mid IS NULL OR mid = '' OR mid LIKE %s OR mid LIKE %s)
 					   AND created_at >= DATE_SUB(%s, INTERVAL 60 SECOND)
 					 LIMIT 1",
 					(int) $conv['id'],
 					$text,
+					$like_human,
+					$like_ai,
 					current_time( 'mysql' )
 				)
 			);
 		} else {
-			$dup_id = $wpdb->get_var(
+			$like_card = $wpdb->esc_like( '[Product Card:' ) . '%';
+			$like_img  = $wpdb->esc_like( '[Product Image:' ) . '%';
+			$like_ai   = $wpdb->esc_like( 'ai_' ) . '%';
+			$dup_id    = $wpdb->get_var(
 				$wpdb->prepare(
 					"SELECT id FROM {$msg_table}
 					 WHERE conversation_id = %d
 					   AND direction = 'outgoing'
-					   AND (message_text LIKE '[Product Card:%%' OR message_text LIKE '[Product Image:%%')
-					   AND (mid IS NULL OR mid = '' OR mid LIKE 'ai_%%')
+					   AND (message_text LIKE %s OR message_text LIKE %s)
+					   AND (mid IS NULL OR mid = '' OR mid LIKE %s)
 					   AND created_at >= DATE_SUB(%s, INTERVAL 3 MINUTE)
 					 LIMIT 1",
 					(int) $conv['id'],
+					$like_card,
+					$like_img,
+					$like_ai,
 					current_time( 'mysql' )
 				)
 			);

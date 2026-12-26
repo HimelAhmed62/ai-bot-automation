@@ -168,7 +168,14 @@ AMA_Admin::render_shell_start(
 				<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
 					<strong><?php esc_html_e('Live Webhook Status:', 'ai-messenger-automation'); ?></strong>
 					<span class="ama-badge <?php echo $events_count > 0 ? 'badge-success' : 'badge-warning'; ?>">
-						<?php echo $events_count > 0 ? sprintf(esc_html__('%d Events Received', 'ai-messenger-automation'), $events_count) : esc_html__('0 Events Received', 'ai-messenger-automation'); ?>
+						<?php
+						if ( $events_count > 0 ) {
+							/* translators: %d: Number of webhook events received. */
+							printf( esc_html__( '%d Events Received', 'ai-messenger-automation' ), absint( $events_count ) );
+						} else {
+							esc_html_e( '0 Events Received', 'ai-messenger-automation' );
+						}
+						?>
 					</span>
 				</div>
 				<?php if ($events_count === 0): ?>
@@ -178,7 +185,10 @@ AMA_Admin::render_shell_start(
 					</p>
 				<?php else: ?>
 					<p class="description text-muted" style="margin: 0; font-size: 11px;">
-						<?php printf(esc_html__('Last event received: %s | Total conversations: %d', 'ai-messenger-automation'), esc_html($last_event), $conv_count); ?>
+						<?php
+						/* translators: 1: Timestamp of last webhook event, 2: Total conversation count. */
+						printf( esc_html__( 'Last event received: %1$s | Total conversations: %2$d', 'ai-messenger-automation' ), esc_html( $last_event ), absint( $conv_count ) );
+						?>
 					</p>
 				<?php endif; ?>
 			</div>
@@ -299,7 +309,10 @@ AMA_Admin::render_shell_start(
 				?>
 				<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--dd-border-soft); margin-top: 12px;">
 					<span class="ama-cell-muted">
-						<?php printf( esc_html__( 'Showing %1$d–%2$d of %3$d event(s) (10 per page)', 'ai-messenger-automation' ), $diag_offset + 1, min( $diag_offset + $diag_per_page, $events_count ), $events_count ); ?>
+						<?php
+						/* translators: 1: Start item index, 2: End item index, 3: Total events count. */
+						printf( esc_html__( 'Showing %1$d–%2$d of %3$d event(s) (10 per page)', 'ai-messenger-automation' ), absint( $diag_offset + 1 ), absint( min( $diag_offset + $diag_per_page, $events_count ) ), absint( $events_count ) );
+						?>
 					</span>
 					<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
 						<?php if ( $diag_page > 1 ) : ?>

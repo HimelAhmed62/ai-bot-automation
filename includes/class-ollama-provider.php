@@ -133,7 +133,8 @@ class AMA_Ollama_Provider implements AMA_AI_Provider_Interface {
 		if ( is_wp_error( $response ) ) {
 			return [
 				'success' => false,
-				'message' => sprintf( __( 'Could not connect to Ollama at %s: %s', 'ai-messenger-automation' ), esc_html( $base_url ), esc_html( $response->get_error_message() ) ),
+				/* translators: 1: Ollama server URL, 2: Error message. */
+				'message' => sprintf( __( 'Could not connect to Ollama at %1$s: %2$s', 'ai-messenger-automation' ), esc_html( $base_url ), esc_html( $response->get_error_message() ) ),
 			];
 		}
 
@@ -144,7 +145,8 @@ class AMA_Ollama_Provider implements AMA_AI_Provider_Interface {
 		if ( 200 !== $code || ! isset( $data['models'] ) ) {
 			return [
 				'success' => false,
-				'message' => sprintf( __( 'Ollama responded with HTTP %d: %s', 'ai-messenger-automation' ), $code, esc_html( substr( $raw_body, 0, 150 ) ) ),
+				/* translators: 1: HTTP status code, 2: Response body excerpt. */
+				'message' => sprintf( __( 'Ollama responded with HTTP %1$d: %2$s', 'ai-messenger-automation' ), $code, esc_html( substr( $raw_body, 0, 150 ) ) ),
 			];
 		}
 
@@ -155,6 +157,7 @@ class AMA_Ollama_Provider implements AMA_AI_Provider_Interface {
 			if ( str_starts_with( $name, $model ) || $name === $model || str_starts_with( $name, $model . ':' ) ) {
 				return [
 					'success' => true,
+					/* translators: %s: Installed Ollama model name. */
 					'message' => sprintf( __( 'Ollama reachable! Model "%s" is ready.', 'ai-messenger-automation' ), esc_html( $name ) ),
 				];
 			}
@@ -163,7 +166,8 @@ class AMA_Ollama_Provider implements AMA_AI_Provider_Interface {
 		return [
 			'success' => true,
 			'message' => sprintf(
-				__( 'Ollama server reachable, but model "%s" was not found in installed models (%s). You may need to run `ollama pull %s`.', 'ai-messenger-automation' ),
+				/* translators: 1: Requested model name, 2: Comma-separated installed model names, 3: Model name for ollama pull command. */
+				__( 'Ollama server reachable, but model "%1$s" was not found in installed models (%2$s). You may need to run `ollama pull %3$s`.', 'ai-messenger-automation' ),
 				esc_html( $model ),
 				esc_html( implode( ', ', array_slice( $installed_models, 0, 5 ) ) ),
 				esc_html( $model )
