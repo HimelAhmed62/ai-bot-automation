@@ -17,9 +17,9 @@ $per_page     = 25;
 $current_page = max( 1, absint( $_GET['paged'] ?? 1 ) );
 $offset       = ( $current_page - 1 ) * $per_page;
 
-$search      = sanitize_text_field( $_GET['s'] ?? '' );
+$search      = sanitize_text_field( wp_unslash( $_GET['s'] ?? '' ) );
 $filter      = sanitize_key( $_GET['filter'] ?? 'all' );
-$custom_date = sanitize_text_field( $_GET['date'] ?? '' );
+$custom_date = sanitize_text_field( wp_unslash( $_GET['date'] ?? '' ) );
 $day         = sanitize_key( $_GET['day'] ?? ( $custom_date ? 'custom' : 'today' ) );
 
 $filter_parts = AMA_Admin::build_conversation_filter_where( $filter, $day, $custom_date );

@@ -21,8 +21,8 @@ $tf_mode = sanitize_key( $_GET['tf'] ?? 'today' );
 if ( ! in_array( $tf_mode, [ 'today', 'yesterday', '7d', '12d', '30d', 'all', 'custom' ], true ) ) {
 	$tf_mode = 'today';
 }
-$tf_from = sanitize_text_field( $_GET['tf_from'] ?? '' );
-$tf_to   = sanitize_text_field( $_GET['tf_to'] ?? '' );
+$tf_from = sanitize_text_field( wp_unslash( $_GET['tf_from'] ?? '' ) );
+$tf_to   = sanitize_text_field( wp_unslash( $_GET['tf_to'] ?? '' ) );
 if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $tf_from ) ) {
 	$tf_from = '';
 }

@@ -22,8 +22,8 @@ $aud_mode = sanitize_key( $_GET['aud_mode'] ?? 'today' );
 if ( ! in_array( $aud_mode, [ 'today', 'yesterday', '3d', '7d', '30d', 'all', 'custom' ], true ) ) {
 	$aud_mode = 'today';
 }
-$aud_from = sanitize_text_field( $_GET['aud_from'] ?? '' );
-$aud_to   = sanitize_text_field( $_GET['aud_to'] ?? '' );
+$aud_from = sanitize_text_field( wp_unslash( $_GET['aud_from'] ?? '' ) );
+$aud_to   = sanitize_text_field( wp_unslash( $_GET['aud_to'] ?? '' ) );
 if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $aud_from ) ) {
 	$aud_from = '';
 }
@@ -102,7 +102,7 @@ $sent_mode = sanitize_key( $_GET['sent_mode'] ?? 'today' );
 if ( ! in_array( $sent_mode, [ 'today', 'yesterday', '7d', '30d', 'all', 'custom' ], true ) ) {
 	$sent_mode = 'today';
 }
-$sent_custom_date = sanitize_text_field( $_GET['sent_date'] ?? '' );
+$sent_custom_date = sanitize_text_field( wp_unslash( $_GET['sent_date'] ?? '' ) );
 if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $sent_custom_date ) ) {
 	$sent_custom_date = '';
 }

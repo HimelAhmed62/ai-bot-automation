@@ -20,8 +20,8 @@ if ( ! in_array( $days, [ 7, 14, 30 ], true ) ) {
 
 $today_date = current_time( 'Y-m-d' );
 $range_mode = sanitize_key( $_GET['range'] ?? 'preset' );
-$custom_from = sanitize_text_field( $_GET['date_from'] ?? '' );
-$custom_to   = sanitize_text_field( $_GET['date_to'] ?? '' );
+$custom_from = sanitize_text_field( wp_unslash( $_GET['date_from'] ?? '' ) );
+$custom_to   = sanitize_text_field( wp_unslash( $_GET['date_to'] ?? '' ) );
 if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $custom_from ) ) {
 	$custom_from = '';
 }

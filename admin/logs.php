@@ -12,10 +12,10 @@ $yesterday = gmdate( 'Y-m-d', strtotime( '-1 day', strtotime( $today ) ) );
 
 $category_filter = sanitize_key( $_GET['category'] ?? '' );
 $level_filter    = sanitize_key( $_GET['level'] ?? '' );
-$search          = sanitize_text_field( $_GET['s'] ?? '' );
+$search          = sanitize_text_field( wp_unslash( $_GET['s'] ?? '' ) );
 $day_filter      = sanitize_key( $_GET['day'] ?? 'today' );
-$date_from       = sanitize_text_field( $_GET['date_from'] ?? '' );
-$date_to         = sanitize_text_field( $_GET['date_to'] ?? '' );
+$date_from       = sanitize_text_field( wp_unslash( $_GET['date_from'] ?? '' ) );
+$date_to         = sanitize_text_field( wp_unslash( $_GET['date_to'] ?? '' ) );
 if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date_from ) ) {
 	$date_from = '';
 }

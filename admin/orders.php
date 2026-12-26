@@ -16,9 +16,9 @@ $current_page = max( 1, absint( $_GET['paged'] ?? 1 ) );
 $offset       = ( $current_page - 1 ) * $per_page;
 
 $status_filter = sanitize_key( $_GET['status'] ?? 'all' );
-$search        = sanitize_text_field( $_GET['s'] ?? '' );
-$date_from     = sanitize_text_field( $_GET['date_from'] ?? '' );
-$date_to       = sanitize_text_field( $_GET['date_to'] ?? '' );
+$search        = sanitize_text_field( wp_unslash( $_GET['s'] ?? '' ) );
+$date_from     = sanitize_text_field( wp_unslash( $_GET['date_from'] ?? '' ) );
+$date_to       = sanitize_text_field( wp_unslash( $_GET['date_to'] ?? '' ) );
 if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date_from ) ) {
 	$date_from = '';
 }

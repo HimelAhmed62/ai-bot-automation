@@ -1,16 +1,16 @@
 === AI Bot Automation by Himel ===
 Contributors: himelahmed
-Tags: woocommerce, facebook, messenger, ai, openai, ollama, chat automation, bangladesh, cod
+Tags: woocommerce, facebook, messenger, ai, chatbot
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
 WC requires at least: 7.0
 WC tested up to: 9.5
-Stable tag: 2.2.5
+Stable tag: 2.2.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Automate Facebook Messenger conversations with Google Gemini, OpenAI and Ollama, query live WooCommerce inventory, and create orders only upon explicit customer confirmation.
+Automate Facebook Messenger with Gemini, OpenAI, and Ollama, sync WooCommerce inventory, and create orders with customer confirmation.
 
 == Description ==
 

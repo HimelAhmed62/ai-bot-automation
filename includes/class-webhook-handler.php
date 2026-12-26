@@ -90,9 +90,9 @@ class AMA_Webhook_Handler {
 	public static function extract_signature_header( WP_REST_Request $request ): string {
 		$sig = $request->get_header( 'x-hub-signature-256' )
 			?: $request->get_header( 'x_hub_signature_256' )
-			?: ( $_SERVER['HTTP_X_HUB_SIGNATURE_256'] ?? '' )
-			?: ( $_SERVER['REDIRECT_HTTP_X_HUB_SIGNATURE_256'] ?? '' )
-			?: ( $_SERVER['X_HUB_SIGNATURE_256'] ?? '' );
+			?: ( isset( $_SERVER['HTTP_X_HUB_SIGNATURE_256'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_HUB_SIGNATURE_256'] ) ) : '' )
+			?: ( isset( $_SERVER['REDIRECT_HTTP_X_HUB_SIGNATURE_256'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REDIRECT_HTTP_X_HUB_SIGNATURE_256'] ) ) : '' )
+			?: ( isset( $_SERVER['X_HUB_SIGNATURE_256'] ) ? sanitize_text_field( wp_unslash( $_SERVER['X_HUB_SIGNATURE_256'] ) ) : '' );
 
 		if ( empty( $sig ) && function_exists( 'getallheaders' ) ) {
 			$all = getallheaders();
@@ -136,7 +136,7 @@ class AMA_Webhook_Handler {
 				$is_hex_32  = ( 32 === $secret_len && ctype_xdigit( $app_secret ) );
 
 				AMA_Logger::error( AMA_Logger::CAT_SECURITY, 'Webhook signature verification failed.', [
-					'ip'                => sanitize_text_field( $_SERVER['REMOTE_ADDR'] ?? '' ),
+					'ip'                => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
 					'signature_present' => ! empty( $signature ),
 					'signature_prefix'  => ! empty( $signature ) ? substr( $signature, 0, 14 ) . '...' : 'none',
 					'payload_bytes'     => strlen( (string) $raw_payload ),

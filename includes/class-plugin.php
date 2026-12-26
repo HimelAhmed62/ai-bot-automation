@@ -88,7 +88,7 @@ class AMA_Plugin {
 	 * Redirect ultra-short /d/<id> links to the WooCommerce product page.
 	 */
 	public static function handle_short_product_redirect(): void {
-		$req_uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
+		$req_uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		$path    = (string) wp_parse_url( $req_uri, PHP_URL_PATH );
 		if ( preg_match( '#/d/(\d+)/?$#', $path, $m ) ) {
 			$pid = absint( $m[1] );

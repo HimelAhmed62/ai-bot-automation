@@ -270,7 +270,7 @@ class AMA_Admin {
 			'ama-font-mona-sans',
 			'https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap',
 			[],
-			null
+			AMA_VERSION
 		);
 		wp_enqueue_style(
 			'ama-admin-css',
@@ -992,8 +992,8 @@ class AMA_Admin {
 		}
 
 		$conv_id = absint( $_POST['conversation_id'] ?? 0 );
-		$psid    = sanitize_text_field( $_POST['psid'] ?? '' );
-		$text    = sanitize_textarea_field( $_POST['message'] ?? '' );
+		$psid    = sanitize_text_field( wp_unslash( $_POST['psid'] ?? '' ) );
+		$text    = sanitize_textarea_field( wp_unslash( $_POST['message'] ?? '' ) );
 
 		if ( empty( $conv_id ) || empty( $psid ) || empty( $text ) ) {
 			wp_send_json_error( [ 'message' => __( 'Missing required fields.', 'ai-messenger-automation' ) ] );
@@ -1207,7 +1207,7 @@ class AMA_Admin {
 
 		$active_conv_id = absint( $_POST['active_conv_id'] ?? 0 );
 		$filter         = sanitize_key( $_POST['filter'] ?? 'all' );
-		$custom_date    = sanitize_text_field( $_POST['date'] ?? '' );
+		$custom_date    = sanitize_text_field( wp_unslash( $_POST['date'] ?? '' ) );
 		$day            = sanitize_key( $_POST['day'] ?? ( $custom_date ? 'custom' : 'today' ) );
 		$sync_fb        = ! empty( $_POST['sync_fb'] );
 
@@ -1494,8 +1494,9 @@ class AMA_Admin {
 	 * Build draft payload from Order Preview modal POST fields.
 	 */
 	private function build_preview_draft_from_post(): array {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Called exclusively from nonce-verified AJAX handlers.
 		$conv_id = absint( $_POST['conversation_id'] ?? 0 );
-		$psid    = sanitize_text_field( $_POST['psid'] ?? '' );
+		$psid    = sanitize_text_field( wp_unslash( $_POST['psid'] ?? '' ) );
 		$prod_id = absint( $_POST['product_id'] ?? 0 );
 		$qty     = max( 1, absint( $_POST['quantity'] ?? 1 ) );
 
@@ -1503,26 +1504,27 @@ class AMA_Admin {
 			'product_id'       => $prod_id,
 			'variation_id'     => 0,
 			'quantity'         => $qty,
-			'baby_age'         => sanitize_text_field( $_POST['baby_age'] ?? '' ),
-			'customer_color'   => sanitize_text_field( $_POST['customer_color'] ?? '' ),
-			'product_comments' => sanitize_textarea_field( $_POST['product_comments'] ?? '' ),
-			'design_image'     => esc_url_raw( $_POST['design_image'] ?? '' ),
+			'baby_age'         => sanitize_text_field( wp_unslash( $_POST['baby_age'] ?? '' ) ),
+			'customer_color'   => sanitize_text_field( wp_unslash( $_POST['customer_color'] ?? '' ) ),
+			'product_comments' => sanitize_textarea_field( wp_unslash( $_POST['product_comments'] ?? '' ) ),
+			'design_image'     => esc_url_raw( wp_unslash( $_POST['design_image'] ?? '' ) ),
 		];
 		if ( isset( $_POST['unit_price'] ) && '' !== $_POST['unit_price'] ) {
 			$item['custom_unit_price'] = max( 0, floatval( $_POST['unit_price'] ) );
 		}
 
 		$cust = [
-			'name'         => sanitize_text_field( $_POST['customer_name'] ?? '' ),
-			'phone'        => sanitize_text_field( $_POST['customer_phone'] ?? '' ),
-			'address'      => sanitize_textarea_field( $_POST['customer_address'] ?? '' ),
-			'city'         => sanitize_text_field( $_POST['city'] ?? '' ),
-			'courier_note' => sanitize_textarea_field( $_POST['courier_note'] ?? '' ),
-			'private_note' => sanitize_textarea_field( $_POST['private_note'] ?? '' ),
+			'name'         => sanitize_text_field( wp_unslash( $_POST['customer_name'] ?? '' ) ),
+			'phone'        => sanitize_text_field( wp_unslash( $_POST['customer_phone'] ?? '' ) ),
+			'address'      => sanitize_textarea_field( wp_unslash( $_POST['customer_address'] ?? '' ) ),
+			'city'         => sanitize_text_field( wp_unslash( $_POST['city'] ?? '' ) ),
+			'courier_note' => sanitize_textarea_field( wp_unslash( $_POST['courier_note'] ?? '' ) ),
+			'private_note' => sanitize_textarea_field( wp_unslash( $_POST['private_note'] ?? '' ) ),
 		];
 		if ( isset( $_POST['shipping_cost'] ) && '' !== $_POST['shipping_cost'] ) {
 			$cust['custom_shipping_cost'] = max( 0, floatval( $_POST['shipping_cost'] ) );
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		return AMA_Order_Manager::create_or_update_draft( $conv_id, $psid, [ $item ], $cust );
 	}
@@ -1632,11 +1634,11 @@ class AMA_Admin {
 			wp_send_json_error( [ 'message' => __( 'Unauthorized.', 'ai-messenger-automation' ) ] );
 		}
 
-		$dress_type     = sanitize_text_field( $_POST['dress_type'] ?? 'Co-ords Set' );
-		$name           = sanitize_text_field( $_POST['name'] ?? '' );
-		$color          = sanitize_text_field( $_POST['color'] ?? '' );
-		$age_price_text = sanitize_text_field( $_POST['age_price_text'] ?? '' );
-		$notes          = sanitize_text_field( $_POST['notes'] ?? '' );
+		$dress_type     = sanitize_text_field( wp_unslash( $_POST['dress_type'] ?? 'Co-ords Set' ) );
+		$name           = sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) );
+		$color          = sanitize_text_field( wp_unslash( $_POST['color'] ?? '' ) );
+		$age_price_text = sanitize_text_field( wp_unslash( $_POST['age_price_text'] ?? '' ) );
+		$notes          = sanitize_text_field( wp_unslash( $_POST['notes'] ?? '' ) );
 
 		if ( empty( $name ) || empty( $age_price_text ) ) {
 			wp_send_json_error( [ 'message' => __( 'Dress name and Age & Price are required.', 'ai-messenger-automation' ) ] );
@@ -1650,12 +1652,13 @@ class AMA_Admin {
 				if ( empty( $_FILES['dress_image_files']['name'][ $i ] ) ) {
 					continue;
 				}
+				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 				$single_file = [
-					'name'     => $_FILES['dress_image_files']['name'][ $i ],
-					'type'     => $_FILES['dress_image_files']['type'][ $i ],
-					'tmp_name' => $_FILES['dress_image_files']['tmp_name'][ $i ],
-					'error'    => $_FILES['dress_image_files']['error'][ $i ],
-					'size'     => $_FILES['dress_image_files']['size'][ $i ],
+					'name'     => isset( $_FILES['dress_image_files']['name'][ $i ] ) ? sanitize_file_name( wp_unslash( $_FILES['dress_image_files']['name'][ $i ] ) ) : '',
+					'type'     => isset( $_FILES['dress_image_files']['type'][ $i ] ) ? sanitize_mime_type( wp_unslash( $_FILES['dress_image_files']['type'][ $i ] ) ) : '',
+					'tmp_name' => isset( $_FILES['dress_image_files']['tmp_name'][ $i ] ) ? wp_unslash( $_FILES['dress_image_files']['tmp_name'][ $i ] ) : '',
+					'error'    => isset( $_FILES['dress_image_files']['error'][ $i ] ) ? absint( $_FILES['dress_image_files']['error'][ $i ] ) : UPLOAD_ERR_NO_FILE,
+					'size'     => isset( $_FILES['dress_image_files']['size'][ $i ] ) ? absint( $_FILES['dress_image_files']['size'][ $i ] ) : 0,
 				];
 				$upload = wp_handle_upload(
 					$single_file,
@@ -1729,7 +1732,7 @@ class AMA_Admin {
 			wp_send_json_error( [ 'message' => __( 'Unauthorized.', 'ai-messenger-automation' ) ] );
 		}
 
-		$item_id = sanitize_text_field( $_POST['item_id'] ?? '' );
+		$item_id = sanitize_text_field( wp_unslash( $_POST['item_id'] ?? '' ) );
 		$catalog = get_option( 'ama_dress_catalog', [] );
 		if ( ! is_array( $catalog ) ) {
 			$catalog = [];
@@ -1756,12 +1759,12 @@ class AMA_Admin {
 			wp_send_json_error( [ 'message' => __( 'Unauthorized.', 'ai-messenger-automation' ) ] );
 		}
 
-		$item_id        = sanitize_text_field( $_POST['item_id'] ?? '' );
-		$dress_type     = sanitize_text_field( $_POST['dress_type'] ?? 'Co-ords Set' );
-		$name           = sanitize_text_field( $_POST['name'] ?? '' );
-		$color          = sanitize_text_field( $_POST['color'] ?? '' );
-		$age_price_text = sanitize_text_field( $_POST['age_price_text'] ?? '' );
-		$notes          = sanitize_text_field( $_POST['notes'] ?? '' );
+		$item_id        = sanitize_text_field( wp_unslash( $_POST['item_id'] ?? '' ) );
+		$dress_type     = sanitize_text_field( wp_unslash( $_POST['dress_type'] ?? 'Co-ords Set' ) );
+		$name           = sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) );
+		$color          = sanitize_text_field( wp_unslash( $_POST['color'] ?? '' ) );
+		$age_price_text = sanitize_text_field( wp_unslash( $_POST['age_price_text'] ?? '' ) );
+		$notes          = sanitize_text_field( wp_unslash( $_POST['notes'] ?? '' ) );
 
 		if ( empty( $item_id ) || empty( $name ) || empty( $age_price_text ) ) {
 			wp_send_json_error( [ 'message' => __( 'Dress name and Age & Price are required.', 'ai-messenger-automation' ) ] );
@@ -1940,7 +1943,7 @@ class AMA_Admin {
 			wp_send_json_error( [ 'message' => __( 'Unauthorized.', 'ai-messenger-automation' ) ] );
 		}
 
-		$new_type = sanitize_text_field( $_POST['dress_type'] ?? '' );
+		$new_type = sanitize_text_field( wp_unslash( $_POST['dress_type'] ?? '' ) );
 		if ( '' === $new_type ) {
 			wp_send_json_error( [ 'message' => __( 'Please enter a dress type name.', 'ai-messenger-automation' ) ] );
 		}
@@ -1974,8 +1977,8 @@ class AMA_Admin {
 
 		$message       = sanitize_textarea_field( wp_unslash( $_POST['message'] ?? '' ) );
 		$campaign_type = sanitize_key( $_POST['campaign_type'] ?? 'followup' );
-		$date_from     = sanitize_text_field( $_POST['date_from'] ?? '' );
-		$date_to       = sanitize_text_field( $_POST['date_to'] ?? '' );
+		$date_from     = sanitize_text_field( wp_unslash( $_POST['date_from'] ?? '' ) );
+		$date_to       = sanitize_text_field( wp_unslash( $_POST['date_to'] ?? '' ) );
 
 		if ( '' === trim( $message ) ) {
 			wp_send_json_error( [ 'message' => __( 'Message content cannot be empty.', 'ai-messenger-automation' ) ] );
@@ -2224,7 +2227,7 @@ class AMA_Admin {
 			wp_send_json_error( [ 'message' => __( 'Unauthorized.', 'ai-messenger-automation' ) ] );
 		}
 
-		$test_text = sanitize_textarea_field( $_POST['message'] ?? 'হ্যালো, আপনাদের কালেকশন দেখতে চাই।' );
+		$test_text = sanitize_textarea_field( wp_unslash( $_POST['message'] ?? 'হ্যালো, আপনাদের কালেকশন দেখতে চাই।' ) );
 		if ( empty( $test_text ) ) {
 			$test_text = 'হ্যালো, আপনাদের কী কী পণ্য বা অফার আছে?';
 		}
