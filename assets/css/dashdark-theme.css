@@ -1,0 +1,4692 @@
+/**
+ * Ai Bot automation — Dashdark X Design System & Responsive Layer
+ * Derived directly from Figma tokens (Neutral 800/700/600, Primary #CB3CFF,
+ * Secondary #9A91FB / #00C2FF / #FDB52A, System Green/Red/Yellow, Mona Sans).
+ */
+
+:root {
+	/* Brand & Accents */
+	--dd-primary: #cb3cff;
+	--dd-primary-dark: #7f25fb;
+	--dd-primary-grad: linear-gradient(128.49deg, #cb3cff 19.86%, #7f25fb 68.34%);
+	--dd-primary-soft: rgba(203, 60, 255, 0.14);
+	--dd-violet: #9a91fb;
+	--dd-cyan: #00c2ff;
+	--dd-amber: #fdb52a;
+
+	/* Neutrals (Exact Figma Tokens) */
+	--dd-n800: #081028; /* Canvas & Sidebar BG */
+	--dd-n700: #0a1330; /* Elevated / Input / Active nav / Table row alt */
+	--dd-n600: #0b1739; /* Card surface */
+	--dd-n500: #7e89ac; /* Muted / placeholder / meta */
+	--dd-n400: #aeb9e1; /* Secondary body / nav links */
+	--dd-n300: #e9eaf3; /* Bright secondary */
+	--dd-n200: #d9e1fa; /* Subtle headings */
+	--dd-n100: #ffffff; /* Primary white */
+	--dd-border: #343b4f; /* Secondary Color 4 */
+	--dd-border-soft: rgba(52, 59, 79, 0.65);
+
+	/* Status */
+	--dd-green: #14ca74;
+	--dd-green-bg: rgba(5, 193, 104, 0.16);
+	--dd-green-bd: rgba(5, 193, 104, 0.30);
+	--dd-red: #ff5a65;
+	--dd-red-bg: rgba(255, 90, 101, 0.14);
+	--dd-red-bd: rgba(255, 90, 101, 0.30);
+	--dd-yellow: #ffb016;
+	--dd-yellow-bg: rgba(255, 176, 22, 0.14);
+	--dd-yellow-bd: rgba(255, 176, 22, 0.30);
+
+	/* Shadows */
+	--dd-shadow-01: 1px 1px 1px 0px rgba(16, 25, 52, 0.4);
+	--dd-shadow-03: 0px 8px 28px 0px rgba(1, 5, 17, 0.3);
+
+	/* Map legacy --ama-* tokens seamlessly for all sub-pages */
+	--ama-primary: #cb3cff;
+	--ama-primary-hover: #a72be2;
+	--ama-primary-light: rgba(203, 60, 255, 0.14);
+	--ama-sidebar-bg: #081028;
+	--ama-sidebar-hover: #0a1330;
+	--ama-sidebar-border: #1e2745;
+	--ama-bg-canvas: #081028;
+	--ama-bg-card: #0b1739;
+	--ama-bg-elevated: #0a1330;
+	--ama-border: rgba(52, 59, 79, 0.75);
+	--ama-border-light: rgba(52, 59, 79, 0.45);
+	--ama-text: #ffffff;
+	--ama-text-soft: #aeb9e1;
+	--ama-text-muted: #7e89ac;
+	--ama-success: #14ca74;
+	--ama-warning: #fdb52a;
+	--ama-danger: #ff5a65;
+	--ama-info: #00c2ff;
+	--ama-radius: 12px;
+	--ama-shadow-sm: var(--dd-shadow-01);
+	--ama-shadow: 0 4px 18px rgba(1, 5, 17, 0.28);
+	--ama-shadow-hover: 0 10px 30px rgba(1, 5, 17, 0.42);
+	--ama-font: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ==========================================================================
+   BASE & STANDALONE BODY
+   ========================================================================== */
+body.ama-standalone-body {
+	margin: 0;
+	padding: 0;
+	background: var(--dd-n800) !important;
+	color: var(--dd-n400);
+	font-family: var(--ama-font) !important;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow-x: hidden;
+}
+
+.ama-standalone-body *,
+.ama-app-shell *,
+.ama-app-shell *::before,
+.ama-app-shell *::after {
+	box-sizing: border-box;
+}
+
+.ama-app-shell {
+	margin: 0 !important;
+	max-width: none !important;
+	width: 100%;
+	min-height: 100vh;
+	display: flex;
+	background: var(--dd-n800);
+	color: var(--dd-n400);
+	font-family: var(--ama-font) !important;
+	position: relative;
+	overflow-x: clip;
+}
+
+.ama-app-shell h1,
+.ama-app-shell h2,
+.ama-app-shell h3,
+.ama-app-shell h4,
+.ama-app-shell h5,
+.ama-app-shell h6 {
+	font-family: var(--ama-font) !important;
+	color: var(--dd-n100);
+}
+
+.ama-app-shell a {
+	color: var(--dd-violet);
+}
+
+.ama-app-shell a:hover {
+	color: var(--dd-n100);
+}
+
+/* Scrollbars */
+.ama-standalone-body ::-webkit-scrollbar {
+	width: 7px;
+	height: 7px;
+}
+.ama-standalone-body ::-webkit-scrollbar-track {
+	background: #081028;
+}
+.ama-standalone-body ::-webkit-scrollbar-thumb {
+	background: #233052;
+	border-radius: 99px;
+}
+.ama-standalone-body ::-webkit-scrollbar-thumb:hover {
+	background: #343b4f;
+}
+
+/* ==========================================================================
+   SIDEBAR ARCHITECTURE (Matches Dashdark X Sidebar Wrapper)
+   ========================================================================== */
+.ama-app-shell .ama-sidebar {
+	width: 276px;
+	min-width: 276px;
+	background: var(--dd-n800);
+	border-right: 1px solid rgba(52, 59, 79, 0.55);
+	box-shadow: var(--dd-shadow-03);
+	display: flex;
+	flex-direction: column;
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	overflow-y: auto;
+	overflow-x: hidden;
+	z-index: 90;
+	transition: width 0.22s ease, min-width 0.22s ease, transform 0.25s ease;
+	padding: 0;
+}
+
+.ama-app-shell .ama-sidebar-brand {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 24px 20px 18px;
+	border-bottom: none;
+}
+
+.ama-app-shell .ama-brand-left {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	text-decoration: none;
+	min-width: 0;
+}
+
+.ama-app-shell .ama-brand-logo {
+	width: 30px;
+	height: 30px;
+	border-radius: 8px;
+	background: transparent;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.ama-app-shell .ama-brand-name {
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 22px;
+	color: var(--dd-n100);
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+}
+
+.ama-app-shell .ama-brand-sub {
+	font-size: 11px;
+	color: var(--dd-n500);
+	white-space: nowrap;
+}
+
+.ama-app-shell .ama-sidebar-collapse-btn {
+	width: 28px;
+	height: 28px;
+	border-radius: 6px;
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--dd-n500);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	flex-shrink: 0;
+	transition: all 0.16s ease;
+}
+
+.ama-app-shell .ama-sidebar-collapse-btn:hover {
+	color: var(--dd-n100);
+	background: var(--dd-n700);
+	border-color: var(--dd-border-soft);
+}
+
+/* Sidebar Search Input */
+.ama-sidebar-search-wrap {
+	position: relative;
+	padding: 0 20px 18px;
+}
+
+.ama-sidebar-search-wrap .dashicons-search {
+	position: absolute;
+	left: 32px;
+	top: 10px;
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	color: var(--dd-n500);
+	pointer-events: none;
+}
+
+.ama-sidebar-search-input {
+	width: 100%;
+	height: 38px;
+	background: var(--dd-n600) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	border-radius: 6px !important;
+	color: var(--dd-n100) !important;
+	font-family: var(--ama-font) !important;
+	font-size: 13px !important;
+	padding: 0 12px 0 36px !important;
+	outline: none !important;
+	box-shadow: none !important;
+	transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ama-sidebar-search-input::placeholder {
+	color: var(--dd-n500);
+}
+
+.ama-sidebar-search-input:focus {
+	border-color: var(--dd-primary) !important;
+	box-shadow: 0 0 0 3px rgba(203, 60, 255, 0.15) !important;
+}
+
+/* Sidebar Nav & Tree Group */
+.ama-app-shell .ama-sidebar-nav {
+	flex: 1;
+	padding: 4px 18px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.ama-nav-tree-toggle {
+	width: 100%;
+	height: 40px;
+	padding: 0 10px;
+	border: none;
+	border-radius: 7px;
+	background: transparent;
+	color: var(--dd-n400);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	cursor: pointer;
+	font-family: var(--ama-font);
+	font-size: 14px;
+	font-weight: 500;
+	transition: color 0.16s ease, background 0.16s ease;
+}
+
+.ama-nav-tree-toggle:hover {
+	color: var(--dd-n100);
+	background: rgba(11, 23, 57, 0.65);
+}
+
+.ama-nav-tree.is-group-active .ama-nav-tree-toggle {
+	color: var(--dd-primary);
+}
+
+.ama-nav-tree-left {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.ama-nav-tree-left .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.ama-tree-chevron {
+	font-size: 13px !important;
+	width: 13px !important;
+	height: 13px !important;
+	color: var(--dd-n500);
+	transition: transform 0.2s ease;
+}
+
+.ama-nav-tree:not(.is-open) .ama-tree-chevron {
+	transform: rotate(-90deg);
+}
+
+.ama-nav-tree:not(.is-open) .ama-nav-tree-items {
+	display: none;
+}
+
+.ama-nav-tree-items {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	margin-top: 4px;
+}
+
+.ama-app-shell .ama-nav-group {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.ama-app-shell .ama-nav-group-label {
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--dd-n500);
+	padding: 10px 10px 4px;
+}
+
+.ama-sidebar-divider {
+	height: 1px;
+	background: rgba(52, 59, 79, 0.55);
+	margin: 8px 6px;
+}
+
+.ama-app-shell .ama-sidebar-link {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+	padding: 0 12px;
+	border-radius: 6px;
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--dd-n400);
+	text-decoration: none;
+	border: 1px solid transparent;
+	transition: all 0.16s ease;
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.ama-app-shell .ama-sidebar-sublink {
+	padding-left: 20px;
+}
+
+.ama-app-shell .ama-sidebar-link .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	color: var(--dd-n500);
+	flex-shrink: 0;
+	transition: color 0.16s ease;
+}
+
+.ama-app-shell .ama-sidebar-link:hover {
+	color: var(--dd-n100);
+	background: rgba(11, 23, 57, 0.75);
+}
+
+.ama-app-shell .ama-sidebar-link:hover .dashicons {
+	color: var(--dd-n200);
+}
+
+/* Signature Dashdark X Active Item with Left Magenta Bar */
+.ama-app-shell .ama-sidebar-link.active {
+	background: var(--dd-n700);
+	border-color: rgba(52, 59, 79, 0.55);
+	color: var(--dd-n100);
+}
+
+.ama-app-shell .ama-sidebar-link.active::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 3px;
+	border-radius: 0 3px 3px 0;
+	background: var(--dd-primary);
+}
+
+.ama-app-shell .ama-sidebar-link.active .dashicons {
+	color: var(--dd-primary);
+}
+
+.ama-app-shell .ama-sidebar-badge {
+	margin-left: auto;
+	font-size: 10px;
+	font-weight: 600;
+	padding: 2px 7px;
+	border-radius: 99px;
+	line-height: 1.4;
+}
+
+.ama-app-shell .ama-sidebar-badge.badge-neutral {
+	background: rgba(154, 145, 251, 0.16);
+	color: var(--dd-n200);
+	border: 1px solid rgba(154, 145, 251, 0.28);
+}
+
+.ama-app-shell .ama-sidebar-badge.badge-danger {
+	background: var(--dd-red-bg);
+	color: var(--dd-red);
+	border: 1px solid var(--dd-red-bd);
+}
+
+/* Sidebar Footer */
+.ama-app-shell .ama-sidebar-footer {
+	padding: 14px 18px 20px;
+	border-top: 1px solid rgba(52, 59, 79, 0.5);
+	background: var(--dd-n800);
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.ama-sidebar-cta {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	height: 40px;
+	border-radius: 6px;
+	background: var(--dd-primary-grad);
+	color: #ffffff !important;
+	text-decoration: none;
+	font-size: 13px;
+	font-weight: 600;
+	box-shadow: 0 6px 20px rgba(203, 60, 255, 0.28);
+	transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.ama-sidebar-cta:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 10px 24px rgba(203, 60, 255, 0.4);
+	opacity: 0.96;
+}
+
+.ama-app-shell .ama-user-card {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px;
+	border-radius: 8px;
+	background: var(--dd-n600);
+	border: 1px solid var(--dd-border-soft);
+}
+
+.ama-app-shell .ama-user-avatar {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 1.5px solid rgba(203, 60, 255, 0.55);
+	flex-shrink: 0;
+}
+
+.ama-app-shell .ama-user-info {
+	min-width: 0;
+}
+
+.ama-app-shell .ama-user-name {
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--dd-n100);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ama-app-shell .ama-user-role {
+	font-size: 11px;
+	color: var(--dd-n500);
+}
+
+.ama-app-shell .ama-footer-btns {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+
+.ama-app-shell .ama-footer-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 32px;
+	border-radius: 6px;
+	font-size: 11.5px;
+	font-weight: 500;
+	text-decoration: none;
+	border: 1px solid var(--dd-border-soft);
+	background: var(--dd-n700);
+	color: var(--dd-n400) !important;
+	transition: all 0.16s ease;
+}
+
+.ama-app-shell .ama-footer-btn:hover {
+	color: var(--dd-n100) !important;
+	border-color: var(--dd-primary);
+}
+
+.ama-app-shell .ama-btn-logout:hover {
+	color: var(--dd-red) !important;
+	border-color: var(--dd-red-bd);
+	background: var(--dd-red-bg);
+}
+
+/* Collapsed Desktop Sidebar */
+.ama-app-shell.is-collapsed .ama-sidebar {
+	width: 78px;
+	min-width: 78px;
+}
+.ama-app-shell.is-collapsed .ama-brand-text,
+.ama-app-shell.is-collapsed .ama-sidebar-search-wrap,
+.ama-app-shell.is-collapsed .ama-link-text,
+.ama-app-shell.is-collapsed .ama-nav-group-label,
+.ama-app-shell.is-collapsed .ama-sidebar-badge,
+.ama-app-shell.is-collapsed .ama-tree-chevron,
+.ama-app-shell.is-collapsed .ama-user-info,
+.ama-app-shell.is-collapsed .ama-footer-btns,
+.ama-app-shell.is-collapsed .ama-sidebar-cta span:first-child {
+	display: none;
+}
+.ama-app-shell.is-collapsed .ama-sidebar-brand {
+	justify-content: center;
+	padding: 20px 10px 12px;
+	flex-direction: column;
+}
+.ama-app-shell.is-collapsed .ama-sidebar-link,
+.ama-app-shell.is-collapsed .ama-nav-tree-toggle {
+	justify-content: center;
+	padding: 0;
+}
+.ama-app-shell.is-collapsed .ama-user-card {
+	justify-content: center;
+	padding: 6px;
+}
+
+/* ==========================================================================
+   MAIN CANVAS & TOPBAR
+   ========================================================================== */
+.ama-app-shell .ama-main-canvas {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	background: var(--dd-n800);
+	min-height: 100vh;
+}
+
+.ama-app-shell .ama-topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 22px 28px 18px;
+	background: rgba(8, 16, 40, 0.88);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	border-bottom: 1px solid rgba(52, 59, 79, 0.42);
+	position: sticky;
+	top: 0;
+	z-index: 60;
+	flex-wrap: wrap;
+}
+
+.ama-app-shell .ama-topbar-left {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+}
+
+.ama-app-shell .ama-mobile-menu-btn {
+	display: none;
+	width: 38px;
+	height: 38px;
+	border-radius: 8px;
+	border: 1px solid var(--dd-border-soft);
+	background: var(--dd-n600);
+	color: var(--dd-n100);
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+.ama-app-shell .ama-topbar-title-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.ama-app-shell .ama-page-title {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: clamp(20px, 2vw, 24px) !important;
+	font-weight: 600 !important;
+	line-height: 1.25 !important;
+	letter-spacing: -0.02em;
+	color: var(--dd-n100) !important;
+}
+
+.ama-app-shell .ama-page-subtitle {
+	margin: 4px 0 0 !important;
+	font-size: 13px;
+	color: var(--dd-n500);
+	line-height: 1.4;
+}
+
+.ama-app-shell .ama-hide-info-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: 24px;
+	padding: 0 8px;
+	border-radius: 6px;
+	background: var(--dd-n600);
+	border: 1px solid var(--dd-border-soft);
+	color: var(--dd-n500);
+	font-size: 11px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.ama-app-shell .ama-hide-info-btn:hover {
+	color: var(--dd-n100);
+	border-color: var(--dd-border);
+}
+
+.ama-app-shell .ama-topbar-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.ama-app-shell .ama-canvas-body {
+	padding: 24px 28px 40px;
+	width: 100%;
+	max-width: 1480px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+/* ==========================================================================
+   BUTTONS, SEARCH & LIVE PILL
+   ========================================================================== */
+.ama-app-shell .ama-btn,
+.ama-app-shell .button-primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 36px;
+	padding: 0 14px;
+	border-radius: 6px;
+	font-family: var(--ama-font) !important;
+	font-size: 12.5px;
+	font-weight: 500;
+	text-decoration: none;
+	cursor: pointer;
+	border: 1px solid transparent;
+	transition: all 0.16s ease;
+	white-space: nowrap;
+	line-height: 1;
+	box-shadow: none;
+}
+
+.ama-app-shell .ama-btn .dashicons {
+	font-size: 15px;
+	width: 15px;
+	height: 15px;
+	line-height: 15px;
+}
+
+.ama-app-shell .ama-btn-coral,
+.ama-app-shell .ama-btn-primary,
+.ama-app-shell .button-primary {
+	background: var(--dd-primary-grad) !important;
+	color: #ffffff !important;
+	border-color: transparent !important;
+	box-shadow: 0 4px 14px rgba(203, 60, 255, 0.28);
+}
+
+.ama-app-shell .ama-btn-coral:hover,
+.ama-app-shell .ama-btn-primary:hover,
+.ama-app-shell .button-primary:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 6px 20px rgba(203, 60, 255, 0.42);
+	color: #ffffff !important;
+}
+
+.ama-app-shell .ama-btn-outline,
+.ama-app-shell .button-secondary {
+	background: var(--dd-n700) !important;
+	color: var(--dd-n200) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+}
+
+.ama-app-shell .ama-btn-outline:hover,
+.ama-app-shell .button-secondary:hover {
+	background: var(--dd-n600) !important;
+	border-color: var(--dd-primary) !important;
+	color: #ffffff !important;
+}
+
+.ama-app-shell .ama-btn-sm {
+	height: 32px;
+	padding: 0 12px;
+	font-size: 12px;
+}
+
+.ama-app-shell .ama-btn-xs {
+	height: 28px;
+	padding: 0 10px;
+	font-size: 11.5px;
+}
+
+.ama-app-shell .ama-live-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 36px;
+	padding: 0 14px;
+	border-radius: 6px;
+	font-family: var(--ama-font);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	border: 1px solid var(--dd-border-soft);
+	transition: all 0.18s ease;
+}
+
+.ama-app-shell .ama-live-pill.is-on {
+	background: var(--dd-green-bg);
+	border-color: var(--dd-green-bd);
+	color: var(--dd-green);
+}
+
+.ama-app-shell .ama-live-pill.is-off {
+	background: var(--dd-red-bg);
+	border-color: var(--dd-red-bd);
+	color: var(--dd-red);
+}
+
+.ama-app-shell .ama-live-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentColor;
+	box-shadow: 0 0 8px currentColor;
+	animation: ddPulse 2s infinite ease-in-out;
+}
+
+@keyframes ddPulse {
+	0%, 100% { opacity: 1; transform: scale(1); }
+	50% { opacity: 0.45; transform: scale(0.88); }
+}
+
+.ama-app-shell .ama-topbar-search {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.ama-app-shell .ama-topbar-search .dashicons {
+	position: absolute;
+	left: 11px;
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	color: var(--dd-n500);
+	pointer-events: none;
+}
+
+.ama-app-shell .ama-topbar-search input {
+	height: 36px;
+	width: 220px;
+	padding: 0 12px 0 34px !important;
+	background: var(--dd-n600) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	border-radius: 6px !important;
+	color: var(--dd-n100) !important;
+	font-family: var(--ama-font) !important;
+	font-size: 12.5px !important;
+	outline: none !important;
+	box-shadow: none !important;
+	transition: width 0.2s ease, border-color 0.2s ease;
+}
+
+.ama-app-shell .ama-topbar-search input::placeholder {
+	color: var(--dd-n500);
+}
+
+.ama-app-shell .ama-topbar-search input:focus {
+	width: 260px;
+	border-color: var(--dd-primary) !important;
+}
+
+/* ==========================================================================
+   DASHDARK X DASHBOARD BENTO ARCHITECTURE
+   ========================================================================== */
+
+/* Row 1: 4-Column KPI Stat Cards */
+.dd-kpi-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.dd-kpi-card {
+	background: var(--dd-n600);
+	border: 1px solid var(--dd-border-soft);
+	border-radius: 10px;
+	padding: 18px 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	box-shadow: var(--dd-shadow-01);
+	transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+	min-width: 0;
+}
+
+.dd-kpi-card:hover {
+	border-color: rgba(203, 60, 255, 0.45);
+	transform: translateY(-2px);
+	box-shadow: 0 10px 26px rgba(1, 5, 17, 0.35);
+}
+
+.dd-kpi-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.dd-kpi-title-wrap {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--dd-n400);
+	font-size: 12.5px;
+	font-weight: 500;
+	min-width: 0;
+}
+
+.dd-kpi-title-wrap .dashicons {
+	font-size: 15px;
+	width: 15px;
+	height: 15px;
+	color: var(--dd-primary);
+	flex-shrink: 0;
+}
+
+.dd-kpi-card.is-cyan .dd-kpi-title-wrap .dashicons {
+	color: var(--dd-cyan);
+}
+
+.dd-kpi-card.is-green .dd-kpi-title-wrap .dashicons {
+	color: var(--dd-green);
+}
+
+.dd-kpi-card.is-amber .dd-kpi-title-wrap .dashicons {
+	color: var(--dd-amber);
+}
+
+.dd-kpi-more {
+	color: var(--dd-n500);
+	font-size: 16px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.dd-kpi-more:hover {
+	color: var(--dd-n100);
+}
+
+.dd-kpi-bottom {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.dd-kpi-value {
+	font-size: clamp(22px, 2.2vw, 28px);
+	font-weight: 600;
+	line-height: 1.1;
+	color: var(--dd-n100);
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+.dd-kpi-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 3px 7px;
+	border-radius: 4px;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.dd-kpi-badge.is-up {
+	background: var(--dd-green-bg);
+	border: 1px solid var(--dd-green-bd);
+	color: var(--dd-green);
+}
+
+.dd-kpi-badge.is-down {
+	background: var(--dd-red-bg);
+	border: 1px solid var(--dd-red-bd);
+	color: var(--dd-red);
+}
+
+.dd-kpi-badge.is-warn {
+	background: var(--dd-yellow-bg);
+	border: 1px solid var(--dd-yellow-bd);
+	color: var(--dd-yellow);
+}
+
+.dd-kpi-badge.is-info {
+	background: rgba(0, 194, 255, 0.14);
+	border: 1px solid rgba(0, 194, 255, 0.28);
+	color: var(--dd-cyan);
+}
+
+.dd-kpi-sub {
+	font-size: 11.5px;
+	color: var(--dd-n500);
+	margin-top: -6px;
+}
+
+/* Row 2: Bento Analytics Grid (Hero Area Chart + 2 Stacked Cards) */
+.dd-bento-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+	gap: 16px;
+	align-items: stretch;
+}
+
+.dd-card {
+	background: var(--dd-n600);
+	border: 1px solid var(--dd-border-soft);
+	border-radius: 12px;
+	padding: 22px;
+	box-shadow: var(--dd-shadow-01);
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.dd-bento-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+}
+
+.dd-bento-stack .dd-card {
+	flex: 1;
+	padding: 20px;
+}
+
+.dd-card-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 14px;
+	flex-wrap: wrap;
+	margin-bottom: 16px;
+}
+
+.dd-card-eyebrow {
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--dd-n400);
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 6px;
+}
+
+.dd-card-eyebrow .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	color: var(--dd-n500);
+}
+
+.dd-card-metric-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.dd-card-metric {
+	font-size: clamp(20px, 2vw, 24px);
+	font-weight: 600;
+	color: var(--dd-n100);
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+}
+
+.dd-legend {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+	font-size: 12px;
+	color: var(--dd-n400);
+}
+
+.dd-legend-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.dd-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	display: inline-block;
+	flex-shrink: 0;
+}
+
+.dd-dot-magenta { background: var(--dd-primary); }
+.dd-dot-violet  { background: var(--dd-violet); }
+.dd-dot-cyan    { background: var(--dd-cyan); }
+.dd-dot-amber   { background: var(--dd-amber); }
+.dd-dot-green   { background: var(--dd-green); }
+.dd-dot-red     { background: var(--dd-red); }
+
+.dd-date-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 30px;
+	padding: 0 10px;
+	border-radius: 6px;
+	background: var(--dd-n700);
+	border: 1px solid var(--dd-border-soft);
+	color: var(--dd-n400);
+	font-size: 11.5px;
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.dd-chart-box {
+	width: 100%;
+	flex: 1;
+	position: relative;
+	min-height: 220px;
+}
+
+.dd-chart-box svg {
+	width: 100%;
+	height: 100%;
+	display: block;
+	overflow: visible;
+}
+
+.dd-mini-chart {
+	width: 100%;
+	height: 104px;
+	margin: 8px 0 10px;
+}
+
+.dd-mini-chart svg {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+.dd-card-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-top: auto;
+	padding-top: 10px;
+	border-top: 1px solid rgba(52, 59, 79, 0.38);
+	font-size: 12px;
+	color: var(--dd-n500);
+}
+
+.dd-card-foot a {
+	color: var(--dd-primary) !important;
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.dd-card-foot a:hover {
+	color: var(--dd-n100) !important;
+}
+
+/* Section Heading (Matches "Reports overview") */
+.dd-section-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-top: 4px;
+}
+
+.dd-section-title {
+	margin: 0 !important;
+	font-size: clamp(18px, 1.8vw, 22px) !important;
+	font-weight: 600 !important;
+	color: var(--dd-n100) !important;
+	letter-spacing: -0.015em;
+}
+
+.dd-section-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+/* Row 3: Split Grid (Gauge 42% + Recent Orders 58%) */
+.dd-split-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+	gap: 16px;
+	align-items: stretch;
+}
+
+.dd-gauge-wrap {
+	position: relative;
+	width: 100%;
+	max-width: 300px;
+	margin: 6px auto 12px;
+}
+
+.dd-gauge-wrap svg {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+.dd-gauge-center {
+	position: absolute;
+	left: 50%;
+	bottom: 18px;
+	transform: translateX(-50%);
+	text-align: center;
+	pointer-events: none;
+}
+
+.dd-gauge-value {
+	font-size: clamp(26px, 2.5vw, 34px);
+	font-weight: 600;
+	color: var(--dd-n100);
+	line-height: 1.05;
+	font-variant-numeric: tabular-nums;
+}
+
+.dd-gauge-label {
+	font-size: 12px;
+	color: var(--dd-n500);
+	margin-top: 4px;
+}
+
+.dd-gauge-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-top: auto;
+	padding-top: 8px;
+}
+
+.dd-gauge-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	font-size: 13px;
+	color: var(--dd-n400);
+	padding-bottom: 10px;
+	border-bottom: 1px solid rgba(52, 59, 79, 0.35);
+}
+
+.dd-gauge-row:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.dd-gauge-row strong {
+	color: var(--dd-n100);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Hover Tooltip for SVG Chart */
+.dd-chart-tooltip {
+	position: absolute;
+	pointer-events: none;
+	background: #0b1739;
+	border: 1px solid #343b4f;
+	border-radius: 8px;
+	padding: 8px 12px;
+	box-shadow: var(--dd-shadow-03);
+	font-size: 11.5px;
+	color: var(--dd-n100);
+	white-space: nowrap;
+	z-index: 20;
+	transform: translate(-50%, -115%);
+	display: none;
+}
+
+.dd-chart-tooltip .tt-date {
+	color: var(--dd-n500);
+	font-size: 10.5px;
+	margin-bottom: 3px;
+}
+
+/* ==========================================================================
+   PANELS, CARDS, TABLES, PILLS (Shared Across ALL Plugin Pages)
+   ========================================================================== */
+.ama-app-shell .ama-panel,
+.ama-app-shell .ama-card,
+.ama-app-shell .ama-kpi-card {
+	background: var(--dd-n600) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	border-radius: 12px !important;
+	color: var(--dd-n400);
+	box-shadow: var(--dd-shadow-01) !important;
+}
+
+.ama-app-shell .ama-panel {
+	padding: 20px 22px;
+}
+
+.ama-app-shell .ama-panel-header,
+.ama-app-shell .ama-card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-bottom: 16px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid rgba(52, 59, 79, 0.45);
+}
+
+.ama-app-shell .ama-panel-title,
+.ama-app-shell .ama-card-header h2,
+.ama-app-shell .ama-card-header h3 {
+	margin: 0 !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	color: var(--dd-n100) !important;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.ama-app-shell .ama-panel-sub {
+	margin: 4px 0 0;
+	font-size: 12.5px;
+	color: var(--dd-n500);
+}
+
+.ama-app-shell .ama-kpi-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 14px;
+}
+
+.ama-app-shell .ama-kpi-card {
+	padding: 16px 18px;
+}
+
+.ama-app-shell .ama-kpi-label {
+	color: var(--dd-n400) !important;
+	font-size: 12px;
+}
+
+.ama-app-shell .ama-kpi-value {
+	color: var(--dd-n100) !important;
+}
+
+.ama-app-shell .ama-kpi-sub {
+	color: var(--dd-n500) !important;
+}
+
+/* Filter Pills */
+.ama-app-shell .ama-filter-pills {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-top: 12px;
+}
+
+.ama-app-shell .ama-pill {
+	background: var(--dd-n700);
+	border: 1px solid var(--dd-border-soft);
+	color: var(--dd-n400);
+	border-radius: 99px;
+	padding: 6px 13px;
+	font-family: var(--ama-font);
+	font-size: 12px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.16s ease;
+}
+
+.ama-app-shell .ama-pill:hover {
+	border-color: var(--dd-primary);
+	color: var(--dd-n100);
+}
+
+.ama-app-shell .ama-pill.active {
+	background: var(--dd-primary-soft);
+	border-color: rgba(203, 60, 255, 0.5);
+	color: var(--dd-n100);
+}
+
+/* Alert Strip */
+.ama-app-shell .ama-alert-strip {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	flex-wrap: wrap;
+	padding: 14px 18px;
+	border-radius: 10px;
+	font-size: 13px;
+	border: 1px solid var(--dd-border-soft);
+}
+
+.ama-app-shell .ama-alert-strip.is-warning {
+	background: var(--dd-yellow-bg);
+	border-color: var(--dd-yellow-bd);
+	color: #fde68a;
+}
+
+.ama-app-shell .ama-alert-strip.is-healthy {
+	background: var(--dd-green-bg);
+	border-color: var(--dd-green-bd);
+	color: #86efac;
+}
+
+/* Dark Data Tables */
+.ama-app-shell .ama-table-wrap {
+	width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.ama-app-shell .ama-modern-table,
+.ama-app-shell table.wp-list-table,
+.ama-app-shell table.widefat {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	background: transparent !important;
+	border: none !important;
+	font-size: 13px;
+}
+
+.ama-app-shell .ama-modern-table thead th,
+.ama-app-shell table.wp-list-table thead th,
+.ama-app-shell table.widefat thead th {
+	background: transparent !important;
+	color: var(--dd-n400) !important;
+	font-size: 11.5px;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding: 12px 14px;
+	border-bottom: 1px solid var(--dd-border-soft) !important;
+	white-space: nowrap;
+	text-align: left;
+}
+
+.ama-app-shell .ama-modern-table tbody tr,
+.ama-app-shell table.wp-list-table tbody tr,
+.ama-app-shell table.widefat tbody tr {
+	transition: background 0.14s ease;
+}
+
+.ama-app-shell .ama-modern-table tbody tr:nth-child(even),
+.ama-app-shell table.wp-list-table tbody tr:nth-child(even) {
+	background: rgba(10, 19, 48, 0.55);
+}
+
+.ama-app-shell .ama-modern-table tbody tr:hover,
+.ama-app-shell table.wp-list-table tbody tr:hover {
+	background: rgba(203, 60, 255, 0.06);
+}
+
+.ama-app-shell .ama-modern-table tbody td,
+.ama-app-shell table.wp-list-table tbody td,
+.ama-app-shell table.widefat tbody td {
+	padding: 13px 14px;
+	color: var(--dd-n400) !important;
+	border-bottom: 1px solid rgba(52, 59, 79, 0.32) !important;
+	vertical-align: middle;
+}
+
+.ama-app-shell .ama-cell-strong {
+	color: var(--dd-n100) !important;
+	font-weight: 600;
+}
+
+.ama-app-shell .ama-cell-muted {
+	color: var(--dd-n500) !important;
+	font-size: 12px;
+}
+
+.ama-app-shell .ama-sender-prefix {
+	color: var(--dd-cyan);
+	font-weight: 600;
+	margin-right: 4px;
+}
+
+/* Status Tags / Badges */
+.ama-app-shell .ama-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: 5px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.25;
+	white-space: nowrap;
+}
+
+.ama-app-shell .ama-tag::before {
+	content: "";
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: currentColor;
+	flex-shrink: 0;
+}
+
+.ama-app-shell .ama-tag.tag-success {
+	background: var(--dd-green-bg) !important;
+	border: 1px solid var(--dd-green-bd);
+	color: var(--dd-green) !important;
+}
+
+.ama-app-shell .ama-tag.tag-warning {
+	background: var(--dd-yellow-bg) !important;
+	border: 1px solid var(--dd-yellow-bd);
+	color: var(--dd-yellow) !important;
+}
+
+.ama-app-shell .ama-tag.tag-danger {
+	background: var(--dd-red-bg) !important;
+	border: 1px solid var(--dd-red-bd);
+	color: var(--dd-red) !important;
+}
+
+.ama-app-shell .ama-tag.tag-neutral {
+	background: rgba(154, 145, 251, 0.14) !important;
+	border: 1px solid rgba(154, 145, 251, 0.28);
+	color: var(--dd-n200) !important;
+}
+
+/* Inputs, Selects, Textareas Across All Forms */
+.ama-app-shell input[type="text"],
+.ama-app-shell input[type="email"],
+.ama-app-shell input[type="url"],
+.ama-app-shell input[type="password"],
+.ama-app-shell input[type="number"],
+.ama-app-shell input[type="search"],
+.ama-app-shell select,
+.ama-app-shell textarea {
+	background: var(--dd-n700) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	border-radius: 7px !important;
+	color: var(--dd-n100) !important;
+	font-family: var(--ama-font) !important;
+	font-size: 13px !important;
+	box-shadow: none !important;
+	transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ama-app-shell input::placeholder,
+.ama-app-shell textarea::placeholder {
+	color: var(--dd-n500) !important;
+}
+
+.ama-app-shell input:focus,
+.ama-app-shell select:focus,
+.ama-app-shell textarea:focus {
+	outline: none !important;
+	border-color: var(--dd-primary) !important;
+	box-shadow: 0 0 0 3px rgba(203, 60, 255, 0.16) !important;
+}
+
+.ama-app-shell label {
+	color: var(--dd-n200);
+}
+
+.ama-app-shell .description,
+.ama-app-shell .ama-help-text {
+	color: var(--dd-n500) !important;
+}
+
+/* Modals, Drawers & Simulator */
+.ama-app-shell .ama-modal-content {
+	background: var(--dd-n600) !important;
+	border: 1px solid var(--dd-border) !important;
+	color: var(--dd-n400) !important;
+	box-shadow: var(--dd-shadow-03) !important;
+}
+
+.ama-app-shell .ama-modal-header {
+	background: var(--dd-n700) !important;
+	border-bottom: 1px solid var(--dd-border-soft) !important;
+}
+
+.ama-app-shell .ama-simulator-panel {
+	border-color: rgba(203, 60, 255, 0.45) !important;
+}
+
+.ama-app-shell .ama-simulator-input-wrap input {
+	width: 100%;
+	height: 44px;
+	padding: 0 14px;
+}
+
+.ama-app-shell .ama-test-result.success {
+	background: var(--dd-green-bg) !important;
+	border: 1px solid var(--dd-green-bd) !important;
+	color: var(--dd-n100) !important;
+}
+
+.ama-app-shell .ama-test-result.error {
+	background: var(--dd-red-bg) !important;
+	border: 1px solid var(--dd-red-bd) !important;
+	color: var(--dd-n100) !important;
+}
+
+/* Live Inbox Sub-page Compatibility */
+.ama-app-shell .ama-inbox-layout,
+.ama-app-shell .ama-inbox-sidebar,
+.ama-app-shell .ama-chat-panel,
+.ama-app-shell .ama-order-panel {
+	background: var(--dd-n600) !important;
+	border-color: var(--dd-border-soft) !important;
+	color: var(--dd-n400) !important;
+}
+
+.ama-app-shell .ama-inbox-item {
+	border-bottom-color: rgba(52, 59, 79, 0.42) !important;
+}
+
+.ama-app-shell .ama-inbox-item:hover,
+.ama-app-shell .ama-inbox-item.active {
+	background: var(--dd-n700) !important;
+}
+
+.ama-app-shell .ama-chat-messages {
+	background: var(--dd-n800) !important;
+}
+
+.ama-app-shell .ama-empty-state {
+	color: var(--dd-n500);
+	text-align: center;
+	padding: 36px 20px;
+}
+
+.ama-app-shell .ama-empty-state .dashicons {
+	font-size: 36px;
+	width: 36px;
+	height: 36px;
+	color: var(--dd-n500);
+	opacity: 0.65;
+	margin-bottom: 10px;
+}
+
+/* Sidebar Backdrop (Mobile) */
+.ama-app-shell .ama-sidebar-backdrop {
+	display: none;
+	position: fixed;
+	inset: 0;
+	background: rgba(1, 5, 17, 0.68);
+	backdrop-filter: blur(3px);
+	z-index: 80;
+}
+
+/* ==========================================================================
+   FULL RESPONSIVENESS (Every Breakpoint)
+   ========================================================================== */
+@media (max-width: 1200px) {
+	.dd-bento-grid {
+		grid-template-columns: 1fr;
+	}
+	.dd-bento-stack {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 1024px) {
+	.ama-app-shell .ama-sidebar {
+		position: fixed;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		transform: translateX(-100%);
+		z-index: 120;
+	}
+	.ama-app-shell.is-mobile-open .ama-sidebar {
+		transform: translateX(0);
+	}
+	.ama-app-shell.is-mobile-open .ama-sidebar-backdrop {
+		display: block;
+	}
+	.ama-app-shell .ama-mobile-menu-btn {
+		display: inline-flex;
+	}
+	.dd-kpi-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.dd-split-grid {
+		grid-template-columns: 1fr;
+	}
+	.ama-app-shell .ama-topbar {
+		padding: 16px 20px;
+	}
+	.ama-app-shell .ama-canvas-body {
+		padding: 18px 20px 32px;
+	}
+}
+
+@media (max-width: 768px) {
+	.dd-bento-stack {
+		grid-template-columns: 1fr;
+	}
+	.ama-app-shell .ama-topbar-actions {
+		width: 100%;
+	}
+	.ama-app-shell .ama-topbar-search {
+		flex: 1;
+		min-width: 160px;
+	}
+	.ama-app-shell .ama-topbar-search input,
+	.ama-app-shell .ama-topbar-search input:focus {
+		width: 100%;
+	}
+	.ama-app-shell .ama-panel,
+	.dd-card {
+		padding: 16px;
+	}
+}
+
+@media (max-width: 520px) {
+	.dd-kpi-grid {
+		grid-template-columns: 1fr;
+	}
+	.ama-app-shell .ama-topbar {
+		padding: 14px;
+	}
+	.ama-app-shell .ama-canvas-body {
+		padding: 14px 12px 28px;
+		gap: 14px;
+	}
+	.ama-app-shell .ama-topbar-actions {
+		gap: 8px;
+	}
+	.ama-app-shell .ama-btn,
+	.ama-app-shell .ama-live-pill {
+		height: 34px;
+		padding: 0 11px;
+		font-size: 12px;
+	}
+	.dd-legend {
+		gap: 10px;
+		font-size: 11px;
+	}
+}
+
+/* ==========================================================================
+   FULL DARK-COMPLETE FIXES: Hover, Provider Cards, Toggles, Badges,
+   Live Chat Box, Inbox, Modals & Cross-Page Responsiveness
+   ========================================================================== */
+
+/* 1. Pin Sidebar Brand + Search + Footer; only Nav scrolls */
+.ama-app-shell .ama-sidebar {
+	overflow: hidden !important;
+	display: flex !important;
+	flex-direction: column !important;
+}
+.ama-app-shell .ama-sidebar-brand,
+.ama-app-shell .ama-sidebar-search-wrap,
+.ama-app-shell .ama-sidebar-footer {
+	flex-shrink: 0;
+}
+.ama-app-shell .ama-sidebar-nav {
+	flex: 1 1 auto !important;
+	min-height: 0 !important;
+	overflow-y: auto !important;
+	overflow-x: hidden !important;
+	-webkit-overflow-scrolling: touch;
+}
+
+/* 2. Topbar Auto-Reply Toggle Wrap (was pure white pill) */
+.ama-app-shell .ama-auto-reply-toggle-wrap {
+	background: var(--dd-n600) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-n200) !important;
+	box-shadow: var(--dd-shadow-01) !important;
+	border-radius: 8px !important;
+	padding: 5px 10px !important;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+.ama-app-shell .ama-auto-reply-label {
+	color: var(--dd-n400) !important;
+	font-size: 12px !important;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.ama-app-shell .ama-auto-reply-label .dashicons {
+	color: var(--dd-primary) !important;
+}
+.ama-app-shell .ama-btn-toggle-auto-reply {
+	border-radius: 6px !important;
+	font-family: var(--ama-font) !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	border: 1px solid transparent !important;
+	padding: 5px 12px !important;
+	cursor: pointer;
+	transition: all 0.16s ease;
+}
+.ama-app-shell .ama-btn-toggle-auto-reply.ama-status-on {
+	background: var(--dd-green-bg) !important;
+	border-color: var(--dd-green-bd) !important;
+	color: var(--dd-green) !important;
+}
+.ama-app-shell .ama-btn-toggle-auto-reply.ama-status-on:hover {
+	background: rgba(5, 193, 104, 0.25) !important;
+	color: #ffffff !important;
+}
+.ama-app-shell .ama-btn-toggle-auto-reply.ama-status-off {
+	background: var(--dd-red-bg) !important;
+	border-color: var(--dd-red-bd) !important;
+	color: var(--dd-red) !important;
+}
+.ama-app-shell .ama-btn-toggle-auto-reply.ama-status-off:hover {
+	background: rgba(255, 90, 101, 0.24) !important;
+	color: #ffffff !important;
+}
+.ama-app-shell .ama-btn-toggle-auto-reply .ama-toggle-indicator {
+	background: currentColor !important;
+	box-shadow: 0 0 8px currentColor;
+}
+
+/* 3. Active Provider Radio Cards & Hover States (was bright white!) */
+.ama-app-shell .ama-radio-group {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+	gap: 12px !important;
+}
+.ama-app-shell .ama-radio-card {
+	background: var(--dd-n700) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	border-radius: 10px !important;
+	padding: 16px !important;
+	color: var(--dd-n400) !important;
+	cursor: pointer;
+	transition: all 0.18s ease !important;
+}
+.ama-app-shell .ama-radio-card:hover {
+	background: #101d47 !important;
+	border-color: rgba(203, 60, 255, 0.55) !important;
+	color: var(--dd-n100) !important;
+}
+.ama-app-shell .ama-radio-card.active {
+	background: linear-gradient(135deg, rgba(203, 60, 255, 0.18), rgba(0, 194, 255, 0.10)) !important;
+	border: 1.5px solid var(--dd-primary) !important;
+	box-shadow: 0 0 0 3px rgba(203, 60, 255, 0.14), 0 8px 24px rgba(1, 5, 17, 0.28) !important;
+}
+.ama-app-shell .ama-radio-card strong {
+	color: var(--dd-n100) !important;
+	font-size: 14px !important;
+	display: block;
+	margin-bottom: 4px;
+}
+.ama-app-shell .ama-radio-card.active strong {
+	color: #ffffff !important;
+}
+.ama-app-shell .ama-radio-card p {
+	color: var(--dd-n400) !important;
+	font-size: 12px !important;
+	line-height: 1.45 !important;
+	margin: 0 !important;
+}
+.ama-app-shell .ama-radio-card input[type="radio"] {
+	accent-color: var(--dd-primary);
+}
+
+/* 4. Prevent ALL white hover flashes on cards, buttons, links & rows */
+.ama-app-shell .ama-card:hover,
+.ama-app-shell .ama-metric-card:hover,
+.ama-app-shell .ama-quick-action-card:hover {
+	background: #0d1c44 !important;
+	border-color: rgba(203, 60, 255, 0.45) !important;
+	box-shadow: 0 10px 26px rgba(1, 5, 17, 0.35) !important;
+}
+.ama-app-shell .ama-metric-card,
+.ama-app-shell .ama-quick-action-card,
+.ama-app-shell .ama-simulator-card {
+	background: var(--dd-n600) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-n400) !important;
+}
+body.ama-standalone-body .button {
+	background: var(--dd-n700) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-n200) !important;
+}
+body.ama-standalone-body .button:hover {
+	background: #132252 !important;
+	border-color: var(--dd-primary) !important;
+	color: #ffffff !important;
+}
+body.ama-standalone-body .page-numbers {
+	background: var(--dd-n700) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-n300) !important;
+}
+body.ama-standalone-body .page-numbers:hover {
+	background: #132252 !important;
+	border-color: var(--dd-primary) !important;
+	color: #ffffff !important;
+}
+body.ama-standalone-body .page-numbers.current {
+	background: var(--dd-primary-grad) !important;
+	border-color: transparent !important;
+	color: #ffffff !important;
+}
+.ama-app-shell .ama-toggle-pwd-btn {
+	background: var(--dd-n700) !important;
+	border-color: var(--dd-border-soft) !important;
+	color: var(--dd-n400) !important;
+}
+.ama-app-shell .ama-toggle-pwd-btn:hover {
+	background: #132252 !important;
+	color: #ffffff !important;
+}
+
+/* 5. Badges, Status Pills & Icon Circles (Dark Translucent) */
+.ama-app-shell .ama-badge,
+.ama-app-shell .ama-status-pill {
+	border-radius: 6px !important;
+	font-weight: 600 !important;
+	font-size: 11px !important;
+	letter-spacing: 0.02em;
+}
+.ama-app-shell .badge-success,
+.ama-app-shell .ama-status-pill.status-ok {
+	background: var(--dd-green-bg) !important;
+	border: 1px solid var(--dd-green-bd) !important;
+	color: var(--dd-green) !important;
+}
+.ama-app-shell .badge-danger {
+	background: var(--dd-red-bg) !important;
+	border: 1px solid var(--dd-red-bd) !important;
+	color: var(--dd-red) !important;
+}
+.ama-app-shell .badge-warning,
+.ama-app-shell .ama-status-pill.status-warning {
+	background: var(--dd-yellow-bg) !important;
+	border: 1px solid var(--dd-yellow-bd) !important;
+	color: var(--dd-yellow) !important;
+}
+.ama-app-shell .badge-info {
+	background: rgba(0, 194, 255, 0.14) !important;
+	border: 1px solid rgba(0, 194, 255, 0.30) !important;
+	color: var(--dd-cyan) !important;
+}
+.ama-app-shell .badge-secondary {
+	background: rgba(154, 145, 251, 0.14) !important;
+	border: 1px solid rgba(154, 145, 251, 0.28) !important;
+	color: var(--dd-n200) !important;
+}
+.ama-app-shell .icon-blue   { background: rgba(0, 194, 255, 0.14) !important; color: #00c2ff !important; }
+.ama-app-shell .icon-green  { background: var(--dd-green-bg) !important; color: #14ca74 !important; }
+.ama-app-shell .icon-orange { background: var(--dd-yellow-bg) !important; color: #fdb52a !important; }
+.ama-app-shell .icon-purple { background: var(--dd-primary-soft) !important; color: #cb3cff !important; }
+.ama-app-shell .icon-yellow { background: var(--dd-yellow-bg) !important; color: #ffb016 !important; }
+.ama-app-shell .icon-red    { background: var(--dd-red-bg) !important; color: #ff5a65 !important; }
+
+/* 6. FULL CONVERSATIONS / LIVE INBOX DARK THEME */
+.ama-app-shell .ama-inbox-shell {
+	background: var(--dd-n600) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	border-radius: 12px !important;
+	overflow: hidden;
+}
+.ama-app-shell .ama-inbox-list-panel,
+.ama-app-shell .ama-inbox-list-header,
+.ama-app-shell .ama-inbox-pagination {
+	background: var(--dd-n600) !important;
+	border-color: var(--dd-border-soft) !important;
+	color: var(--dd-n400) !important;
+}
+.ama-app-shell .ama-inbox-item {
+	background: transparent !important;
+	border-bottom: 1px solid rgba(52, 59, 79, 0.42) !important;
+	color: var(--dd-n400) !important;
+}
+.ama-app-shell .ama-inbox-item:hover {
+	background: #101d47 !important;
+}
+.ama-app-shell .ama-inbox-item.active-conv-row {
+	background: rgba(203, 60, 255, 0.14) !important;
+	border-left: 3px solid var(--dd-primary) !important;
+}
+.ama-app-shell .ama-inbox-name {
+	color: var(--dd-n100) !important;
+}
+.ama-app-shell .ama-inbox-preview,
+.ama-app-shell .ama-inbox-time {
+	color: var(--dd-n500) !important;
+}
+.ama-app-shell .ama-inbox-avatar,
+.ama-app-shell .ama-chat-ws-avatar {
+	background: var(--dd-primary-soft) !important;
+	color: var(--dd-n100) !important;
+	border: 1px solid rgba(203, 60, 255, 0.35) !important;
+}
+.ama-app-shell .ama-chat-workspace,
+.ama-app-shell .ama-chat-ws-header,
+.ama-app-shell .ama-chat-inspector,
+.ama-app-shell .ama-chat-ws-composer,
+.ama-app-shell .chat-composer {
+	background: var(--dd-n600) !important;
+	border-color: var(--dd-border-soft) !important;
+	color: var(--dd-n400) !important;
+}
+.ama-app-shell .ama-chat-ws-title-row h3 {
+	color: var(--dd-n100) !important;
+}
+.ama-app-shell .ama-chat-context-strip {
+	background: var(--dd-n700) !important;
+	border-bottom: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-n400) !important;
+}
+.ama-app-shell .ama-chat-context-strip a {
+	color: var(--dd-cyan) !important;
+}
+.ama-app-shell .ama-ctx-sep {
+	color: var(--dd-border) !important;
+}
+.ama-app-shell .ama-chat-ws-body {
+	background: var(--dd-n800) !important;
+}
+.ama-app-shell .ama-placeholder-icon {
+	background: var(--dd-n700) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-primary) !important;
+}
+.ama-app-shell .chat-placeholder h4 {
+	color: var(--dd-n100) !important;
+}
+.ama-app-shell .chat-placeholder p {
+	color: var(--dd-n500) !important;
+}
+.ama-app-shell .ama-chat-date-divider span {
+	background: var(--dd-n700) !important;
+	color: var(--dd-n400) !important;
+	border: 1px solid var(--dd-border-soft);
+}
+.ama-app-shell .chat-bubble {
+	background: var(--dd-n600) !important;
+	color: var(--dd-n100) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+}
+.ama-app-shell .chat-bubble.bubble-incoming {
+	background: var(--dd-n600) !important;
+	color: var(--dd-n100) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+}
+.ama-app-shell .chat-bubble.bubble-outgoing,
+.ama-app-shell .ama-chat-ws-body .bubble-outgoing,
+.ama-app-shell .chat-bubble.bubble-ai {
+	background: var(--dd-primary-grad) !important;
+	color: #ffffff !important;
+	border-color: transparent !important;
+}
+.ama-app-shell .ama-chat-ws-body .bubble-human {
+	background: #1a2852 !important;
+	color: #ffffff !important;
+	border: 1px solid rgba(0, 194, 255, 0.35) !important;
+}
+.ama-app-shell .ama-typing-bubble {
+	background: var(--dd-n600) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-n400) !important;
+}
+.ama-app-shell .ama-qr-chip {
+	background: var(--dd-n700) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-n300) !important;
+}
+.ama-app-shell .ama-qr-chip:hover {
+	background: var(--dd-primary-soft) !important;
+	border-color: var(--dd-primary) !important;
+	color: #ffffff !important;
+}
+.ama-app-shell .ama-composer-box textarea,
+.ama-app-shell .chat-composer textarea {
+	background: var(--dd-n700) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-n100) !important;
+}
+.ama-app-shell .ama-composer-box textarea:focus,
+.ama-app-shell .chat-composer textarea:focus {
+	background: #0d1a40 !important;
+	border-color: var(--dd-primary) !important;
+}
+.ama-app-shell .ama-file-download-btn {
+	background: var(--dd-n700) !important;
+	color: var(--dd-n200) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+}
+.ama-app-shell .ama-file-download-btn:hover {
+	background: #132252 !important;
+	color: #ffffff !important;
+	border-color: var(--dd-primary) !important;
+}
+
+/* 7. Global Floating Mini Chat Popup & Live Banner (DARK THEME!) */
+.ama-live-bubble {
+	background: var(--dd-primary-grad) !important;
+	border: 2px solid #0b1739 !important;
+	box-shadow: 0 10px 28px rgba(203, 60, 255, 0.42) !important;
+	color: #ffffff !important;
+}
+.ama-live-bubble-count {
+	border-color: #0b1739 !important;
+	background: var(--dd-red) !important;
+}
+.ama-live-banner {
+	position: fixed !important;
+	top: 16px !important;
+	left: 50% !important;
+	z-index: 100001 !important;
+	width: min(460px, calc(100vw - 24px)) !important;
+	background: #0b1739 !important;
+	border: 1px solid rgba(203, 60, 255, 0.35) !important;
+	color: #ffffff !important;
+	box-shadow: 0 18px 46px rgba(1, 5, 17, 0.65) !important;
+	border-radius: 14px !important;
+	padding: 12px 14px !important;
+	display: flex !important;
+	align-items: center !important;
+	gap: 12px !important;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translateX(-50%) translateY(-18px) scale(0.96);
+	transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
+}
+body.admin-bar .ama-live-banner {
+	top: 46px !important;
+}
+@media (max-width: 782px) {
+	body.admin-bar .ama-live-banner {
+		top: 58px !important;
+	}
+}
+.ama-live-banner.is-visible {
+	opacity: 1 !important;
+	visibility: visible !important;
+	pointer-events: auto !important;
+	transform: translateX(-50%) translateY(0) scale(1) !important;
+}
+html.ama-theme-light .ama-live-banner {
+	background: #ffffff !important;
+	border-color: #cbd5e1 !important;
+	color: #0f172a !important;
+	box-shadow: 0 18px 42px rgba(15, 23, 42, 0.18) !important;
+}
+html.ama-theme-light .ama-live-banner-title {
+	color: #0f172a !important;
+}
+html.ama-theme-light .ama-live-banner-text {
+	color: #475569 !important;
+}
+.ama-live-banner-title {
+	color: #ffffff !important;
+}
+.ama-live-banner-text {
+	color: var(--dd-n400) !important;
+}
+.ama-mini-chat-popup {
+	background: #0b1739 !important;
+	border: 1px solid var(--dd-border) !important;
+	box-shadow: 0 22px 54px rgba(1, 5, 17, 0.65) !important;
+	color: var(--dd-n400) !important;
+	font-family: var(--ama-font) !important;
+}
+.ama-mini-chat-header {
+	background: #081028 !important;
+	border-bottom: 1px solid var(--dd-border-soft) !important;
+	color: #ffffff !important;
+}
+.ama-mini-chat-avatar {
+	background: var(--dd-primary-grad) !important;
+	color: #ffffff !important;
+}
+.ama-mini-chat-name {
+	color: #ffffff !important;
+}
+.ama-mini-chat-sub {
+	color: var(--dd-n500) !important;
+}
+.ama-mini-icon-btn {
+	color: var(--dd-n400) !important;
+}
+.ama-mini-icon-btn:hover {
+	color: #ffffff !important;
+}
+.ama-mini-chat-body {
+	background: #081028 !important;
+}
+.ama-mini-msg.mini-in {
+	background: #0b1739 !important;
+	color: #e9eaf3 !important;
+	border: 1px solid var(--dd-border-soft) !important;
+}
+.ama-mini-msg.mini-out {
+	background: var(--dd-primary-grad) !important;
+	color: #ffffff !important;
+	border: none !important;
+}
+.ama-mini-chat-composer {
+	background: #0b1739 !important;
+	border-top: 1px solid var(--dd-border-soft) !important;
+}
+.ama-mini-chat-composer input {
+	background: #0a1330 !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: #ffffff !important;
+}
+.ama-mini-chat-composer input::placeholder {
+	color: var(--dd-n500) !important;
+}
+.ama-mini-chat-composer input:focus {
+	border-color: var(--dd-primary) !important;
+	box-shadow: 0 0 0 2px rgba(203, 60, 255, 0.18) !important;
+}
+
+/* 8. Modals, Order Preview & Sub-page Tables */
+.ama-app-shell .ama-op-modal-content,
+.ama-app-shell .ama-op-modal-body,
+.ama-app-shell .ama-modal-body {
+	background: var(--dd-n600) !important;
+	color: var(--dd-n400) !important;
+	border-color: var(--dd-border) !important;
+}
+.ama-app-shell .ama-op-modal-header {
+	background: var(--dd-n700) !important;
+	border-bottom: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-n100) !important;
+}
+.ama-app-shell .ama-modal-body pre {
+	background: var(--dd-n800) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-n200) !important;
+}
+.ama-app-shell .ama-card table.wp-list-table th {
+	background: var(--dd-n700) !important;
+	color: var(--dd-n300) !important;
+}
+.ama-app-shell .ama-day-select {
+	background: var(--dd-n700) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-n100) !important;
+}
+
+/* 9. Mobile Responsive Table Cards & Inbox Composer Fix */
+@media (max-width: 1024px) {
+	.ama-app-shell .ama-grid-2col {
+		grid-template-columns: 1fr !important;
+	}
+	.ama-app-shell .ama-inbox-shell {
+		grid-template-columns: 1fr !important;
+		height: auto !important;
+	}
+	.ama-app-shell .ama-chat-ws-composer {
+		padding-right: 14px !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.ama-app-shell .ama-modern-table tbody tr {
+		background: var(--dd-n700) !important;
+		border: 1px solid var(--dd-border-soft) !important;
+		box-shadow: var(--dd-shadow-01) !important;
+	}
+	.ama-app-shell .ama-modern-table tbody td {
+		border-bottom: 1px dashed rgba(52, 59, 79, 0.5) !important;
+	}
+	.ama-app-shell .ama-radio-group {
+		grid-template-columns: 1fr !important;
+	}
+	.ama-app-shell .ama-auto-reply-toggle-wrap {
+		width: 100%;
+		justify-content: space-between;
+	}
+	.ama-app-shell .ama-card-body {
+		padding: 16px !important;
+	}
+	.ama-app-shell .ama-chat-ws-body {
+		padding: 14px 12px !important;
+		min-height: 280px;
+	}
+	.ama-app-shell .ama-chat-ws-composer {
+		padding: 10px 12px !important;
+	}
+	.ama-app-shell .ama-composer-box {
+		gap: 8px;
+	}
+	.ama-app-shell .ama-model-label-row {
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+}
+
+@media (max-width: 520px) {
+	.ama-app-shell .ama-topbar-actions > .ama-btn,
+	.ama-app-shell .ama-topbar-actions > .ama-live-pill {
+		flex: 1 1 auto;
+	}
+	.ama-app-shell .ama-switch-label {
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+	.ama-mini-chat-popup {
+		right: 10px !important;
+		bottom: 72px !important;
+		width: calc(100vw - 20px) !important;
+		max-height: 72vh !important;
+	}
+}
+
+/* ==========================================================================
+   FIXED SIDEBAR + ZERO DOUBLE-MARGIN GAP FIX
+   Overrides legacy admin.css line 1447 (margin-left: 248px) so the sidebar
+   is truly position:fixed, scrolls internally, and sits tightly next to
+   the main canvas with zero wasted gap at every viewport size.
+   ========================================================================== */
+.ama-app-shell {
+	display: block !important;
+	min-height: 100vh;
+}
+
+.ama-app-shell .ama-sidebar {
+	position: fixed !important;
+	top: 0 !important;
+	left: 0 !important;
+	bottom: 0 !important;
+	width: 268px !important;
+	min-width: 268px !important;
+	height: 100vh !important;
+	overflow: hidden !important;
+	display: flex !important;
+	flex-direction: column !important;
+	z-index: 100 !important;
+}
+
+.ama-app-shell .ama-sidebar-nav {
+	flex: 1 1 auto !important;
+	min-height: 0 !important;
+	overflow-y: auto !important;
+	overflow-x: hidden !important;
+	overscroll-behavior: contain;
+}
+
+.ama-app-shell .ama-main-canvas {
+	margin-left: 268px !important;
+	width: calc(100% - 268px) !important;
+	max-width: calc(100% - 268px) !important;
+	min-height: 100vh;
+	transition: margin-left 0.22s ease, width 0.22s ease;
+}
+
+.ama-app-shell .ama-canvas-body {
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 0 !important;
+	padding: 20px 24px 36px !important;
+}
+
+.ama-app-shell .ama-topbar {
+	padding: 18px 24px 16px !important;
+}
+
+/* Collapsed Desktop State */
+.ama-app-shell.is-collapsed .ama-sidebar {
+	width: 76px !important;
+	min-width: 76px !important;
+}
+
+.ama-app-shell.is-collapsed .ama-main-canvas {
+	margin-left: 76px !important;
+	width: calc(100% - 76px) !important;
+	max-width: calc(100% - 76px) !important;
+}
+
+/* Mobile / Tablet Drawer State */
+@media (max-width: 1024px) {
+	.ama-app-shell .ama-sidebar,
+	.ama-app-shell.is-collapsed .ama-sidebar {
+		width: 276px !important;
+		min-width: 276px !important;
+		max-width: 84vw !important;
+		transform: translateX(-100%);
+		z-index: 120 !important;
+	}
+	.ama-app-shell.is-mobile-open .ama-sidebar {
+		transform: translateX(0);
+	}
+	.ama-app-shell .ama-main-canvas,
+	.ama-app-shell.is-collapsed .ama-main-canvas {
+		margin-left: 0 !important;
+		width: 100% !important;
+		max-width: 100% !important;
+	}
+	.ama-app-shell .ama-topbar {
+		padding: 14px 16px !important;
+	}
+	.ama-app-shell .ama-canvas-body {
+		padding: 16px 16px 28px !important;
+	}
+}
+
+/* ==========================================================================
+   NOTICE BOX / CODE BLOCKS DARK FIX (Facebook Webhook Section & Docs)
+   ========================================================================== */
+.ama-app-shell .ama-notice-box {
+	background: var(--dd-n700) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	border-left: 4px solid var(--dd-primary) !important;
+	border-radius: 8px !important;
+	padding: 14px 16px !important;
+	color: var(--dd-n400) !important;
+	margin-top: 20px;
+}
+
+.ama-app-shell .ama-notice-box h4 {
+	color: var(--dd-n100) !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	margin: 0 0 8px 0 !important;
+}
+
+.ama-app-shell .ama-check-list li {
+	color: var(--dd-n300) !important;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.ama-app-shell code,
+.ama-app-shell .ama-notice-box code {
+	background: rgba(0, 194, 255, 0.12) !important;
+	border: 1px solid rgba(0, 194, 255, 0.28) !important;
+	color: var(--dd-cyan) !important;
+	padding: 2px 7px !important;
+	border-radius: 5px !important;
+	font-size: 12px !important;
+}
+
+.ama-app-shell .ama-copy-input input {
+	background: var(--dd-n700) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-n200) !important;
+}
+
+/* ==========================================================================
+   TOP-RIGHT DARK / LIGHT MODE TOGGLE BUTTON
+   ========================================================================== */
+.ama-theme-toggle-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 36px;
+	padding: 0 12px;
+	border-radius: 7px;
+	border: 1px solid var(--dd-border-soft);
+	background: var(--dd-n700);
+	color: var(--dd-n100);
+	font-family: var(--ama-font);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: all 0.16s ease;
+}
+
+.ama-theme-toggle-btn:hover {
+	border-color: var(--dd-primary);
+	background: #132252;
+	color: #ffffff;
+}
+
+.ama-theme-icon-dark {
+	display: none;
+	font-size: 14px;
+	line-height: 1;
+}
+
+.ama-theme-icon-light {
+	display: inline-block;
+	font-size: 14px;
+	line-height: 1;
+	color: #fdb52a;
+}
+
+html.ama-theme-light .ama-theme-icon-dark {
+	display: inline-block;
+	color: #6d28d9;
+}
+
+html.ama-theme-light .ama-theme-icon-light {
+	display: none;
+}
+
+/* ==========================================================================
+   COMPLETE HIGH-CONTRAST LIGHT MODE (html.ama-theme-light)
+   Guarantees crisp readability across Dashboard, Inbox, Mini Chat & Settings
+   ========================================================================== */
+html.ama-theme-light body.ama-standalone-body {
+	--dd-n800: #f3f5fa;
+	--dd-n700: #f8fafc;
+	--dd-n600: #ffffff;
+	--dd-n500: #64748b;
+	--dd-n400: #334155;
+	--dd-n300: #1e293b;
+	--dd-n200: #0f172a;
+	--dd-n100: #0f172a;
+	--dd-border: #cbd5e1;
+	--dd-border-soft: #e2e8f0;
+	--dd-shadow-01: 0 1px 3px rgba(15, 23, 42, 0.06);
+	--dd-shadow-03: 0 12px 32px rgba(15, 23, 42, 0.12);
+	--ama-bg-canvas: #f3f5fa;
+	--ama-bg-card: #ffffff;
+	--ama-bg-elevated: #f8fafc;
+	--ama-border: #e2e8f0;
+	--ama-border-light: #f1f5f9;
+	--ama-text: #0f172a;
+	--ama-text-soft: #334155;
+	--ama-text-muted: #64748b;
+	--dd-green-bg: rgba(5, 193, 104, 0.12);
+	--dd-green-bd: rgba(5, 193, 104, 0.35);
+	--dd-green: #047857;
+	--dd-red-bg: rgba(239, 68, 68, 0.10);
+	--dd-red-bd: rgba(239, 68, 68, 0.30);
+	--dd-red: #b91c1c;
+	--dd-yellow-bg: rgba(245, 158, 11, 0.14);
+	--dd-yellow-bd: rgba(245, 158, 11, 0.35);
+	--dd-yellow: #b45309;
+	background: #f3f5fa !important;
+	color: #334155 !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-sidebar {
+	background: #ffffff !important;
+	border-right: 1px solid #e2e8f0 !important;
+	box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-sidebar-footer {
+	background: #ffffff !important;
+	border-top-color: #e2e8f0 !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-sidebar-divider {
+	background: #e2e8f0 !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-sidebar-link:hover,
+html.ama-theme-light .ama-app-shell .ama-nav-tree-toggle:hover {
+	background: #f1f5f9 !important;
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-sidebar-link.active {
+	background: #f5f3ff !important;
+	border-color: rgba(127, 37, 251, 0.25) !important;
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-sidebar-badge.badge-neutral {
+	background: #eef2ff !important;
+	color: #4338ca !important;
+	border-color: #c7d2fe !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-topbar {
+	background: rgba(255, 255, 255, 0.92) !important;
+	border-bottom-color: #e2e8f0 !important;
+}
+
+html.ama-theme-light .ama-theme-toggle-btn {
+	background: #f8fafc !important;
+	border-color: #cbd5e1 !important;
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .ama-theme-toggle-btn:hover {
+	background: #ede9fe !important;
+	border-color: #7f25fb !important;
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-btn-outline,
+html.ama-theme-light .ama-app-shell .button-secondary,
+html.ama-theme-light body.ama-standalone-body .button {
+	background: #f8fafc !important;
+	border-color: #cbd5e1 !important;
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-btn-outline:hover,
+html.ama-theme-light .ama-app-shell .button-secondary:hover,
+html.ama-theme-light body.ama-standalone-body .button:hover {
+	background: #f1f5f9 !important;
+	border-color: #7f25fb !important;
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-card:hover,
+html.ama-theme-light .ama-app-shell .ama-metric-card:hover,
+html.ama-theme-light .ama-app-shell .ama-quick-action-card:hover,
+html.ama-theme-light .ama-app-shell .ama-radio-card:hover {
+	background: #f8fafc !important;
+	border-color: rgba(127, 37, 251, 0.45) !important;
+	box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08) !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-radio-card.active {
+	background: #f5f3ff !important;
+	border-color: #7f25fb !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-modern-table tbody tr:nth-child(even),
+html.ama-theme-light .ama-app-shell table.wp-list-table tbody tr:nth-child(even) {
+	background: #f8fafc !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-modern-table tbody tr:hover,
+html.ama-theme-light .ama-app-shell table.wp-list-table tbody tr:hover {
+	background: #f5f3ff !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-inbox-item:hover {
+	background: #f1f5f9 !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-inbox-item.active-conv-row {
+	background: #f5f3ff !important;
+	border-left: 3px solid #7f25fb !important;
+}
+
+/* Light Mode Chat Messages & Composer — 100% Crisp Readability */
+html.ama-theme-light .ama-app-shell .ama-chat-ws-body {
+	background: #f1f5f9 !important;
+}
+
+html.ama-theme-light .ama-app-shell .chat-bubble.bubble-incoming,
+html.ama-theme-light .ama-app-shell .chat-bubble {
+	background: #ffffff !important;
+	color: #0f172a !important;
+	border: 1px solid #e2e8f0 !important;
+}
+
+html.ama-theme-light .ama-app-shell .chat-bubble.bubble-outgoing,
+html.ama-theme-light .ama-app-shell .ama-chat-ws-body .bubble-outgoing,
+html.ama-theme-light .ama-app-shell .chat-bubble.bubble-ai {
+	background: linear-gradient(128.49deg, #cb3cff 19.86%, #7f25fb 68.34%) !important;
+	color: #ffffff !important;
+	border-color: transparent !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-chat-ws-body .bubble-human {
+	background: #1e293b !important;
+	color: #ffffff !important;
+	border: none !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-composer-box textarea,
+html.ama-theme-light .ama-app-shell .chat-composer textarea {
+	background: #f8fafc !important;
+	border: 1px solid #cbd5e1 !important;
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-composer-box textarea:focus,
+html.ama-theme-light .ama-app-shell .chat-composer textarea:focus {
+	background: #ffffff !important;
+	border-color: #7f25fb !important;
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-qr-chip {
+	background: #f8fafc !important;
+	border-color: #cbd5e1 !important;
+	color: #334155 !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-qr-chip:hover {
+	background: #f5f3ff !important;
+	border-color: #7f25fb !important;
+	color: #5b21b6 !important;
+}
+
+/* Light Mode Mini Chat Popup */
+html.ama-theme-light .ama-mini-chat-popup {
+	background: #ffffff !important;
+	border-color: #cbd5e1 !important;
+	color: #0f172a !important;
+	box-shadow: 0 18px 46px rgba(15, 23, 42, 0.16) !important;
+}
+
+html.ama-theme-light .ama-mini-chat-header {
+	background: #0f172a !important;
+	color: #ffffff !important;
+}
+
+html.ama-theme-light .ama-mini-chat-name {
+	color: #ffffff !important;
+}
+
+html.ama-theme-light .ama-mini-chat-body {
+	background: #f1f5f9 !important;
+}
+
+html.ama-theme-light .ama-mini-msg.mini-in {
+	background: #ffffff !important;
+	color: #0f172a !important;
+	border-color: #e2e8f0 !important;
+}
+
+html.ama-theme-light .ama-mini-chat-composer {
+	background: #ffffff !important;
+	border-top-color: #e2e8f0 !important;
+}
+
+html.ama-theme-light .ama-mini-chat-composer input {
+	background: #f8fafc !important;
+	border-color: #cbd5e1 !important;
+	color: #0f172a !important;
+}
+
+/* Light Mode Notice Box, Code Pills, Alert Strip & Chart Tooltip */
+html.ama-theme-light .ama-app-shell .ama-notice-box {
+	background: #f8fafc !important;
+	border-color: #e2e8f0 !important;
+	border-left-color: #7f25fb !important;
+	color: #334155 !important;
+}
+
+html.ama-theme-light .ama-app-shell code,
+html.ama-theme-light .ama-app-shell .ama-notice-box code {
+	background: #eff6ff !important;
+	border-color: #bfdbfe !important;
+	color: #0369a1 !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-alert-strip.is-healthy {
+	background: #ecfdf5 !important;
+	border-color: #a7f3d0 !important;
+	color: #065f46 !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-alert-strip.is-warning {
+	background: #fffbeb !important;
+	border-color: #fde68a !important;
+	color: #92400e !important;
+}
+
+html.ama-theme-light .dd-chart-tooltip {
+	background: #ffffff !important;
+	border-color: #cbd5e1 !important;
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .dd-card h3 {
+	color: #0f172a !important;
+}
+html.ama-theme-light .ama-app-shell .ama-card table.wp-list-table th {
+	background: #f8fafc !important;
+	color: #334155 !important;
+}
+
+/* ==========================================================================
+   QA POLISH: LIGHT MODE SELECTED CARD, PRIMARY BUTTONS, EQUAL HEIGHT
+   BUTTON ROWS & SIMULATOR FULL-WIDTH INPUT ALIGNMENT
+   ========================================================================== */
+
+/* 1. Light Mode Selected Provider Card Text Contrast */
+html.ama-theme-light .ama-app-shell .ama-radio-card strong,
+html.ama-theme-light .ama-app-shell .ama-radio-card.active strong,
+html.ama-theme-light .ama-app-shell .ama-radio-card:hover strong {
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-radio-card p,
+html.ama-theme-light .ama-app-shell .ama-radio-card.active p {
+	color: #334155 !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-radio-card.active {
+	background: #f5f3ff !important;
+	border: 1.5px solid #7f25fb !important;
+	box-shadow: 0 0 0 3px rgba(127, 37, 251, 0.12) !important;
+}
+
+/* 2. Preserve Vivid Gradient on Primary Buttons in BOTH Dark & Light Mode */
+html.ama-theme-light body.ama-standalone-body .button:not(.button-primary),
+html.ama-theme-light .ama-app-shell .button-secondary,
+html.ama-theme-light .ama-app-shell .ama-btn-outline {
+	background: #f8fafc !important;
+	border: 1px solid #cbd5e1 !important;
+	color: #0f172a !important;
+}
+
+html.ama-theme-light body.ama-standalone-body .button:not(.button-primary):hover,
+html.ama-theme-light .ama-app-shell .button-secondary:hover,
+html.ama-theme-light .ama-app-shell .ama-btn-outline:hover {
+	background: #f1f5f9 !important;
+	border-color: #7f25fb !important;
+	color: #0f172a !important;
+}
+
+.ama-app-shell .button-primary,
+html.ama-theme-light .ama-app-shell .button-primary,
+html.ama-theme-light body.ama-standalone-body .button.button-primary {
+	background: linear-gradient(128.49deg, #cb3cff 19.86%, #7f25fb 68.34%) !important;
+	border: 1px solid transparent !important;
+	color: #ffffff !important;
+	box-shadow: 0 4px 14px rgba(127, 37, 251, 0.28) !important;
+}
+
+.ama-app-shell .button-primary:hover,
+html.ama-theme-light .ama-app-shell .button-primary:hover,
+html.ama-theme-light body.ama-standalone-body .button.button-primary:hover {
+	opacity: 0.94;
+	color: #ffffff !important;
+	box-shadow: 0 6px 20px rgba(127, 37, 251, 0.4) !important;
+}
+
+/* 3. Equal Height & Crisp Icon Alignment on Action Button Rows */
+.ama-app-shell .ama-buttons-row {
+	display: flex !important;
+	align-items: center !important;
+	gap: 10px !important;
+	flex-wrap: wrap !important;
+}
+
+.ama-app-shell .ama-buttons-row .button,
+.ama-app-shell .ama-buttons-row .ama-btn {
+	height: 40px !important;
+	min-height: 40px !important;
+	padding: 0 18px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 7px !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	border-radius: 7px !important;
+	box-sizing: border-box !important;
+	margin: 0 !important;
+}
+
+.ama-app-shell .ama-buttons-row .dashicons,
+.ama-app-shell .ama-sim-run-btn .dashicons {
+	font-size: 16px !important;
+	width: 16px !important;
+	height: 16px !important;
+	line-height: 16px !important;
+	margin: 0 !important;
+}
+
+/* 4. Live Message Simulation Full-Width Input & Proper Alignment */
+.ama-app-shell .ama-simulator-box h3 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 6px 0 !important;
+}
+
+.ama-app-shell #sim-message-input,
+.ama-app-shell .ama-sim-full-input {
+	display: block !important;
+	width: 100% !important;
+	min-width: 100% !important;
+	max-width: 100% !important;
+	height: 42px !important;
+	padding: 0 14px !important;
+	box-sizing: border-box !important;
+	font-size: 13.5px !important;
+}
+
+.ama-app-shell .ama-sim-btn-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin-top: 4px;
+}
+
+.ama-app-shell .ama-sim-run-btn {
+	height: 40px !important;
+	min-height: 40px !important;
+	padding: 0 18px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 7px !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	border-radius: 7px !important;
+	margin: 0 !important;
+}
+
+@media (max-width: 560px) {
+	.ama-app-shell .ama-buttons-row .button,
+	.ama-app-shell .ama-buttons-row .ama-btn,
+	.ama-app-shell .ama-sim-run-btn {
+		width: 100% !important;
+	}
+}
+
+/* ==========================================================================
+   FIXED/STICKY TOPBAR + DARK-MODE MESSAGE & TEXT CONTRAST FIXES
+   ========================================================================== */
+
+/* 1. Unblock position:sticky on .ama-topbar (admin.css line 2664 sets overflow-x:hidden) */
+body.ama-standalone-body .ama-main-canvas,
+.ama-app-shell .ama-main-canvas {
+	overflow-x: visible !important;
+}
+
+.ama-app-shell .ama-topbar {
+	position: sticky !important;
+	top: 0 !important;
+	z-index: 85 !important;
+	background: rgba(8, 16, 40, 0.94) !important;
+	backdrop-filter: blur(12px) !important;
+	-webkit-backdrop-filter: blur(12px) !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-topbar {
+	background: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* 2. Crisp Readable Message & Preview Text in Dark Mode */
+.ama-app-shell .ama-msg-preview {
+	color: #e9eaf3 !important;
+	line-height: 1.5;
+}
+
+.ama-app-shell .ama-inbox-preview {
+	color: #aeb9e1 !important;
+}
+
+.ama-app-shell .ama-inbox-item.is-unread .ama-inbox-name,
+.ama-app-shell .ama-inbox-item.is-unread .ama-inbox-preview {
+	color: #ffffff !important;
+}
+
+.ama-app-shell .ama-step-list,
+.ama-app-shell .ama-step-list li {
+	color: #d9e1fa !important;
+}
+
+.ama-app-shell .ama-variant-chip,
+.ama-app-shell .ama-date-quick-chip {
+	background: var(--dd-n700) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: #d9e1fa !important;
+}
+
+.ama-app-shell .ama-variant-chip:hover,
+.ama-app-shell .ama-date-quick-chip:hover {
+	border-color: var(--dd-primary) !important;
+	color: #ffffff !important;
+}
+
+/* 3. Matching Crisp Contrast in Light Mode */
+html.ama-theme-light .ama-app-shell .ama-msg-preview {
+	color: #1e293b !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-inbox-preview {
+	color: #475569 !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-inbox-item.is-unread .ama-inbox-name,
+html.ama-theme-light .ama-app-shell .ama-inbox-item.is-unread .ama-inbox-preview {
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-step-list,
+html.ama-theme-light .ama-app-shell .ama-step-list li {
+	color: #334155 !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-variant-chip,
+html.ama-theme-light .ama-app-shell .ama-date-quick-chip {
+	background: #f8fafc !important;
+	border-color: #cbd5e1 !important;
+	color: #334155 !important;
+}
+
+/* ==========================================================================
+   SEPARATED TOPBAR ACTIONS & THEME SWITCH CONFIRMATION MODAL
+   ========================================================================== */
+.ama-app-shell .ama-topbar-actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.ama-app-shell .ama-topbar-page-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.ama-app-shell .ama-topbar-page-actions .ama-pill {
+	margin: 0 !important;
+	height: 34px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 13px;
+}
+
+.ama-app-shell .ama-topbar-page-actions .ama-filter-pills {
+	margin-top: 0 !important;
+	gap: 6px;
+}
+
+.ama-app-shell .ama-topbar-theme-wrap {
+	display: inline-flex;
+	align-items: center;
+	padding-left: 14px;
+	margin-left: 4px;
+	border-left: 1px solid var(--dd-border-soft);
+	flex-shrink: 0;
+}
+
+.ama-app-shell .ama-theme-toggle-btn {
+	height: 34px;
+	padding: 0 12px;
+}
+
+@media (max-width: 768px) {
+	.ama-app-shell .ama-topbar-theme-wrap {
+		border-left: none;
+		padding-left: 0;
+		margin-left: 0;
+	}
+}
+
+/* Custom Theme Confirmation Modal */
+.ama-theme-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	background: rgba(1, 5, 17, 0.65);
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+}
+
+.ama-theme-modal-card {
+	width: 100%;
+	max-width: 380px;
+	background: var(--dd-n600, #0b1739);
+	border: 1px solid var(--dd-border, #343b4f);
+	border-radius: 14px;
+	padding: 24px 22px 20px;
+	text-align: center;
+	box-shadow: 0 22px 54px rgba(1, 5, 17, 0.55);
+	font-family: var(--ama-font);
+}
+
+.ama-theme-modal-icon {
+	width: 48px;
+	height: 48px;
+	margin: 0 auto 12px;
+	border-radius: 12px;
+	background: var(--dd-primary-soft, rgba(203, 60, 255, 0.14));
+	border: 1px solid rgba(203, 60, 255, 0.3);
+	color: var(--dd-primary, #cb3cff);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 22px;
+}
+
+.ama-theme-modal-card h3 {
+	margin: 0 0 8px 0;
+	font-size: 17px;
+	font-weight: 600;
+	color: var(--dd-n100, #ffffff);
+}
+
+.ama-theme-modal-card p {
+	margin: 0 0 20px 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--dd-n400, #aeb9e1);
+}
+
+.ama-theme-modal-actions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+}
+
+.ama-theme-modal-actions .ama-btn {
+	flex: 1;
+	height: 36px;
+}
+
+html.ama-theme-light .ama-theme-modal-backdrop {
+	background: rgba(15, 23, 42, 0.42);
+}
+
+html.ama-theme-light .ama-theme-modal-card {
+	background: #ffffff;
+	border-color: #e2e8f0;
+	box-shadow: 0 20px 48px rgba(15, 23, 42, 0.18);
+}
+
+html.ama-theme-light .ama-theme-modal-card h3 {
+	color: #0f172a;
+}
+
+html.ama-theme-light .ama-theme-modal-card p {
+	color: #475569;
+}
+
+/* ==========================================================================
+   FULL-PLUGIN QA PASS: ALL MODALS, POPUPS, TOASTS, BUTTONS & TEXT CONTRAST
+   Guarantees Dark Mode = Dark with Crisp Light Text, Light Mode = Light with
+   Crisp Dark Text — Zero Mixed/Invisible Foreground-Background Pairs.
+   ========================================================================== */
+
+/* 1. ALL Modals & Confirmation Popups (Dark Mode Default) */
+.ama-app-shell .ama-modal,
+.ama-modal {
+	background: rgba(1, 5, 17, 0.68) !important;
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+}
+
+.ama-app-shell .ama-modal-content,
+.ama-app-shell .ama-op-modal-content {
+	background: var(--dd-n600, #0b1739) !important;
+	border: 1px solid var(--dd-border, #343b4f) !important;
+	border-radius: 14px !important;
+	color: var(--dd-n400, #aeb9e1) !important;
+	box-shadow: 0 22px 54px rgba(1, 5, 17, 0.55) !important;
+}
+
+.ama-app-shell .ama-modal-header,
+.ama-app-shell .ama-op-modal-header {
+	background: var(--dd-n700, #0a1330) !important;
+	border-bottom: 1px solid var(--dd-border-soft, rgba(52, 59, 79, 0.65)) !important;
+	color: var(--dd-n100, #ffffff) !important;
+}
+
+.ama-app-shell .ama-modal-header h2,
+.ama-app-shell .ama-modal-header h3,
+.ama-app-shell .ama-modal-header h4 {
+	color: var(--dd-n100, #ffffff) !important;
+	margin: 0;
+}
+
+.ama-app-shell .ama-modal-close {
+	color: var(--dd-n400, #aeb9e1) !important;
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	font-size: 22px;
+	line-height: 1;
+	padding: 2px 6px;
+	border-radius: 6px;
+	transition: all 0.15s ease;
+}
+
+.ama-app-shell .ama-modal-close:hover {
+	color: var(--dd-n100, #ffffff) !important;
+	background: rgba(255, 90, 101, 0.16);
+}
+
+.ama-app-shell .ama-modal-body,
+.ama-app-shell .ama-op-modal-body {
+	background: var(--dd-n600, #0b1739) !important;
+	color: var(--dd-n400, #aeb9e1) !important;
+}
+
+.ama-app-shell .ama-modal-body p,
+.ama-app-shell .ama-modal-body label,
+.ama-app-shell .ama-op-section label {
+	color: var(--dd-n200, #d9e1fa) !important;
+}
+
+.ama-app-shell .ama-op-section {
+	background: var(--dd-n700, #0a1330) !important;
+	border: 1px solid var(--dd-border-soft, rgba(52, 59, 79, 0.65)) !important;
+	border-radius: 10px !important;
+	padding: 14px !important;
+}
+
+/* 2. Toast Notifications (Success / Error Popups) */
+.ama-toast-notice {
+	background: #0b1739 !important;
+	color: #ffffff !important;
+	border: 1px solid #343b4f !important;
+	box-shadow: 0 14px 36px rgba(1, 5, 17, 0.48) !important;
+	font-family: var(--ama-font) !important;
+}
+
+.ama-toast-notice.is-error,
+.ama-toast-notice.toast-error {
+	background: #2b1018 !important;
+	border-color: rgba(255, 90, 101, 0.45) !important;
+	color: #fecaca !important;
+}
+
+.ama-toast-notice.is-success,
+.ama-toast-notice.toast-success {
+	background: #09241a !important;
+	border-color: rgba(20, 202, 116, 0.45) !important;
+	color: #a7f3d0 !important;
+}
+
+/* 3. Unified Button States Across Both Modes */
+.ama-app-shell .ama-btn,
+.ama-app-shell .button {
+	font-family: var(--ama-font) !important;
+	vertical-align: middle;
+}
+
+.ama-app-shell .ama-btn:disabled,
+.ama-app-shell .button:disabled {
+	opacity: 0.58 !important;
+	cursor: not-allowed !important;
+	transform: none !important;
+}
+
+.ama-app-shell .ama-retry-msg-btn,
+.ama-app-shell .ama-banner-close-btn {
+	color: var(--dd-n200, #d9e1fa) !important;
+	background: var(--dd-n700, #0a1330) !important;
+	border: 1px solid var(--dd-border-soft, rgba(52, 59, 79, 0.65)) !important;
+	border-radius: 6px;
+}
+
+.ama-app-shell .ama-retry-msg-btn:hover,
+.ama-app-shell .ama-banner-close-btn:hover {
+	color: #ffffff !important;
+	border-color: var(--dd-primary) !important;
+}
+
+/* 4. Light Mode Overrides for ALL Modals, Toasts, Sections & Text */
+html.ama-theme-light .ama-modal,
+html.ama-theme-light .ama-app-shell .ama-modal {
+	background: rgba(15, 23, 42, 0.42) !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-modal-content,
+html.ama-theme-light .ama-app-shell .ama-op-modal-content,
+html.ama-theme-light .ama-app-shell .ama-modal-body,
+html.ama-theme-light .ama-app-shell .ama-op-modal-body {
+	background: #ffffff !important;
+	border-color: #e2e8f0 !important;
+	color: #334155 !important;
+	box-shadow: 0 20px 48px rgba(15, 23, 42, 0.16) !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-modal-header,
+html.ama-theme-light .ama-app-shell .ama-op-modal-header {
+	background: #f8fafc !important;
+	border-bottom-color: #e2e8f0 !important;
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-modal-header h2,
+html.ama-theme-light .ama-app-shell .ama-modal-header h3,
+html.ama-theme-light .ama-app-shell .ama-modal-header h4 {
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-modal-close {
+	color: #64748b !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-modal-close:hover {
+	color: #b91c1c !important;
+	background: #fee2e2 !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-modal-body p,
+html.ama-theme-light .ama-app-shell .ama-modal-body label,
+html.ama-theme-light .ama-app-shell .ama-op-section label {
+	color: #1e293b !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-op-section {
+	background: #f8fafc !important;
+	border-color: #e2e8f0 !important;
+}
+
+html.ama-theme-light .ama-toast-notice {
+	background: #ffffff !important;
+	color: #0f172a !important;
+	border-color: #cbd5e1 !important;
+	box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14) !important;
+}
+
+html.ama-theme-light .ama-toast-notice.is-error,
+html.ama-theme-light .ama-toast-notice.toast-error {
+	background: #fef2f2 !important;
+	border-color: #fecaca !important;
+	color: #991b1b !important;
+}
+
+html.ama-theme-light .ama-toast-notice.is-success,
+html.ama-theme-light .ama-toast-notice.toast-success {
+	background: #ecfdf5 !important;
+	border-color: #a7f3d0 !important;
+	color: #065f46 !important;
+}
+
+/* 5. General Dark/Light Safety Net for Labels, Descriptions & Sub-page Cards */
+.ama-app-shell .ama-card-body,
+.ama-app-shell .ama-card-body p {
+	color: var(--dd-n400);
+}
+
+.ama-app-shell .ama-dress-card {
+	background: var(--dd-n700) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-n400) !important;
+}
+
+.ama-app-shell .ama-dress-card h3,
+.ama-app-shell .ama-dress-card h4,
+.ama-app-shell .ama-dress-card strong {
+	color: var(--dd-n100) !important;
+}
+
+.ama-app-shell .ama-modal-body .ama-confirm-preview,
+.ama-app-shell #ama-confirm-msg-preview {
+	background: var(--dd-n700) !important;
+	border: 1px solid var(--dd-border-soft) !important;
+	color: var(--dd-n200) !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-dress-card {
+	background: #f8fafc !important;
+	border-color: #e2e8f0 !important;
+	color: #334155 !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-dress-card h3,
+html.ama-theme-light .ama-app-shell .ama-dress-card h4,
+html.ama-theme-light .ama-app-shell .ama-dress-card strong {
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .ama-app-shell #ama-confirm-msg-preview {
+	background: #f8fafc !important;
+	border-color: #cbd5e1 !important;
+	color: #1e293b !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-card-body,
+html.ama-theme-light .ama-app-shell .ama-card-body p {
+	color: #334155;
+}
+
+html.ama-theme-light .ama-app-shell .ama-modern-table tbody tr {
+	background: transparent;
+}
+
+@media (max-width: 768px) {
+	html.ama-theme-light .ama-app-shell .ama-modern-table tbody tr {
+		background: #f8fafc !important;
+		border-color: #e2e8f0 !important;
+	}
+}
+
+/* ==========================================================================
+   FIX: THEME MODAL BUTTONS (outside .ama-app-shell) & SMOOTH SHRINK TOPBAR
+   ========================================================================== */
+
+/* 1. Theme Confirmation Modal Buttons — crisp contrast in BOTH modes */
+.ama-theme-modal-actions .ama-btn {
+	flex: 1;
+	height: 38px !important;
+	min-height: 38px !important;
+	padding: 0 16px !important;
+	border-radius: 8px !important;
+	font-family: var(--ama-font) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	cursor: pointer !important;
+	transition: all 0.16s ease !important;
+	text-decoration: none !important;
+}
+
+.ama-theme-modal-actions .ama-btn-outline {
+	background: #0a1330 !important;
+	border: 1px solid #343b4f !important;
+	color: #e9eaf3 !important;
+	box-shadow: none !important;
+}
+
+.ama-theme-modal-actions .ama-btn-outline:hover {
+	background: #132252 !important;
+	border-color: #cb3cff !important;
+	color: #ffffff !important;
+}
+
+.ama-theme-modal-actions .ama-btn-coral {
+	background: linear-gradient(128.49deg, #cb3cff 19.86%, #7f25fb 68.34%) !important;
+	border: 1px solid transparent !important;
+	color: #ffffff !important;
+	box-shadow: 0 6px 18px rgba(203, 60, 255, 0.30) !important;
+}
+
+.ama-theme-modal-actions .ama-btn-coral:hover {
+	opacity: 0.94;
+	transform: translateY(-1px);
+	box-shadow: 0 8px 22px rgba(203, 60, 255, 0.42) !important;
+	color: #ffffff !important;
+}
+
+html.ama-theme-light .ama-theme-modal-actions .ama-btn-outline {
+	background: #f8fafc !important;
+	border: 1px solid #cbd5e1 !important;
+	color: #0f172a !important;
+}
+
+html.ama-theme-light .ama-theme-modal-actions .ama-btn-outline:hover {
+	background: #f1f5f9 !important;
+	border-color: #7f25fb !important;
+	color: #0f172a !important;
+}
+
+/* 2. Smooth Scrolling & Compacting Sticky Topbar on Scroll */
+html:has(body.ama-standalone-body) {
+	scroll-behavior: smooth;
+}
+
+.ama-app-shell .ama-topbar {
+	transition: padding 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.24s ease,
+		background-color 0.24s ease,
+		border-color 0.24s ease !important;
+}
+
+.ama-app-shell .ama-topbar .ama-page-title {
+	transition: font-size 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+		line-height 0.24s ease !important;
+}
+
+.ama-app-shell .ama-topbar .ama-page-subtitle {
+	transition: opacity 0.18s ease, max-height 0.24s ease, margin 0.24s ease !important;
+	max-height: 44px;
+	overflow: hidden;
+}
+
+.ama-app-shell .ama-topbar .ama-btn,
+.ama-app-shell .ama-topbar .ama-live-pill,
+.ama-app-shell .ama-topbar .ama-theme-toggle-btn,
+.ama-app-shell .ama-topbar .ama-topbar-search input {
+	transition: height 0.22s ease, padding 0.22s ease, font-size 0.22s ease, width 0.22s ease !important;
+}
+
+/* Scrolled Compact State */
+.ama-app-shell .ama-topbar.is-scrolled {
+	padding: 9px 22px !important;
+	box-shadow: 0 8px 26px rgba(1, 5, 17, 0.42) !important;
+	border-bottom-color: rgba(52, 59, 79, 0.72) !important;
+	background: rgba(8, 16, 40, 0.96) !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-topbar.is-scrolled {
+	background: rgba(255, 255, 255, 0.97) !important;
+	box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08) !important;
+	border-bottom-color: #cbd5e1 !important;
+}
+
+.ama-app-shell .ama-topbar.is-scrolled .ama-page-title {
+	font-size: clamp(16px, 1.4vw, 18px) !important;
+	line-height: 1.2 !important;
+}
+
+.ama-app-shell .ama-topbar.is-scrolled .ama-page-subtitle {
+	opacity: 0 !important;
+	max-height: 0 !important;
+	margin: 0 !important;
+	pointer-events: none;
+}
+
+.ama-app-shell .ama-topbar.is-scrolled .ama-btn,
+.ama-app-shell .ama-topbar.is-scrolled .ama-live-pill,
+.ama-app-shell .ama-topbar.is-scrolled .ama-theme-toggle-btn {
+	height: 30px !important;
+	padding: 0 11px !important;
+	font-size: 11.5px !important;
+}
+
+.ama-app-shell .ama-topbar.is-scrolled .ama-topbar-search input {
+	height: 30px !important;
+	font-size: 12px !important;
+}
+
+.ama-app-shell .ama-topbar.is-scrolled .ama-topbar-search .dashicons {
+	top: 7px;
+	font-size: 15px;
+	width: 15px;
+	height: 15px;
+}
+
+.ama-app-shell .ama-topbar.is-scrolled .ama-hide-info-btn {
+	height: 21px;
+	font-size: 10px;
+	padding: 0 7px;
+}
+
+/* ==========================================================================
+   BULLETPROOF FIXED TOPBAR (Never scrolls out of view in any browser)
+   ========================================================================== */
+html:has(body.ama-standalone-body),
+body.ama-standalone-body {
+	overflow-x: clip !important;
+}
+
+.ama-app-shell .ama-main-canvas {
+	padding-top: 88px !important;
+}
+
+.ama-app-shell .ama-topbar {
+	position: fixed !important;
+	top: 0 !important;
+	left: 268px !important;
+	right: 0 !important;
+	width: auto !important;
+	z-index: 95 !important;
+	transition: left 0.22s ease,
+		padding 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.22s ease,
+		background-color 0.22s ease,
+		border-color 0.22s ease !important;
+}
+
+.ama-app-shell.is-collapsed .ama-topbar {
+	left: 76px !important;
+}
+
+@media (max-width: 1024px) {
+	.ama-app-shell .ama-topbar,
+	.ama-app-shell.is-collapsed .ama-topbar {
+		left: 0 !important;
+		right: 0 !important;
+	}
+	.ama-app-shell .ama-main-canvas {
+		padding-top: 104px !important;
+	}
+}
+
+@media (max-width: 768px) {
+	.ama-app-shell .ama-main-canvas {
+		padding-top: 138px !important;
+	}
+}
+
+/* ==========================================================================
+   TOPBAR ELEVATION: DISTINCT SURFACE & SCROLLED DEPTH SHADOW
+   ========================================================================== */
+
+/* Dark Mode: subtly elevated navy tint vs #081028 canvas */
+.ama-app-shell .ama-topbar {
+	background: rgba(11, 23, 57, 0.90) !important;
+	border-bottom: 1px solid rgba(52, 59, 79, 0.65) !important;
+	box-shadow: 0 2px 10px rgba(1, 5, 17, 0.22) !important;
+}
+
+.ama-app-shell .ama-topbar.is-scrolled {
+	background: rgba(10, 19, 48, 0.97) !important;
+	border-bottom: 1px solid rgba(203, 60, 255, 0.28) !important;
+	box-shadow: 0 12px 30px rgba(1, 5, 17, 0.58), 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Light Mode: crisp pure white bar vs #f3f5fa canvas */
+html.ama-theme-light .ama-app-shell .ama-topbar {
+	background: rgba(255, 255, 255, 0.94) !important;
+	border-bottom: 1px solid #e2e8f0 !important;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-topbar.is-scrolled {
+	background: rgba(255, 255, 255, 0.98) !important;
+	border-bottom: 1px solid rgba(127, 37, 251, 0.22) !important;
+	box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* ==========================================================================
+   MODERN DARK/LIGHT DATE PICKER (input[type="date"]) — ALL PAGES
+   ========================================================================== */
+.ama-app-shell input[type="date"],
+body.ama-standalone-body input[type="date"] {
+	height: 34px !important;
+	padding: 0 12px !important;
+	border-radius: 7px !important;
+	background: var(--dd-n700, #0a1330) !important;
+	border: 1px solid var(--dd-border-soft, rgba(52, 59, 79, 0.75)) !important;
+	color: #ffffff !important;
+	font-family: var(--ama-font) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	color-scheme: dark !important;
+	box-sizing: border-box !important;
+	cursor: pointer;
+	transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ama-app-shell input[type="date"]:hover,
+body.ama-standalone-body input[type="date"]:hover {
+	border-color: rgba(203, 60, 255, 0.55) !important;
+}
+
+.ama-app-shell input[type="date"]:focus,
+body.ama-standalone-body input[type="date"]:focus {
+	outline: none !important;
+	border-color: var(--dd-primary, #cb3cff) !important;
+	box-shadow: 0 0 0 3px rgba(203, 60, 255, 0.16) !important;
+}
+
+.ama-app-shell input[type="date"]::-webkit-calendar-picker-indicator,
+body.ama-standalone-body input[type="date"]::-webkit-calendar-picker-indicator {
+	cursor: pointer;
+	opacity: 0.85;
+	filter: brightness(1.1);
+	transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.ama-app-shell input[type="date"]::-webkit-calendar-picker-indicator:hover,
+body.ama-standalone-body input[type="date"]::-webkit-calendar-picker-indicator:hover {
+	opacity: 1;
+	transform: scale(1.08);
+}
+
+html.ama-theme-light .ama-app-shell input[type="date"],
+html.ama-theme-light body.ama-standalone-body input[type="date"] {
+	background: #f8fafc !important;
+	border: 1px solid #cbd5e1 !important;
+	color: #0f172a !important;
+	color-scheme: light !important;
+}
+
+html.ama-theme-light .ama-app-shell input[type="date"]:hover,
+html.ama-theme-light body.ama-standalone-body input[type="date"]:hover {
+	border-color: #7f25fb !important;
+}
+
+/* Also ensure dark-mode date range card & arrow look sharp */
+.ama-app-shell .ama-date-range-card {
+	background: var(--dd-n700, #0a1330) !important;
+	border: 1px solid var(--dd-border-soft, rgba(52, 59, 79, 0.65)) !important;
+	border-radius: 10px !important;
+	padding: 14px !important;
+	color: var(--dd-n300, #e9eaf3) !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-date-range-card {
+	background: #f8fafc !important;
+	border-color: #e2e8f0 !important;
+	color: #1e293b !important;
+}
+
+/* ==========================================================================
+   BLINKING NEEDS-HUMAN ALERT BADGE & TAB + CATALOG 3-TAB BAR
+   ========================================================================== */
+@keyframes amaNeedsHumanBlink {
+	0%, 100% {
+		opacity: 1;
+		box-shadow: 0 0 0 0 rgba(255, 176, 22, 0.55);
+	}
+	50% {
+		opacity: 0.72;
+		box-shadow: 0 0 0 7px rgba(255, 176, 22, 0);
+	}
+}
+
+.ama-sidebar-badge.badge-warning,
+.ama-blink-alert {
+	background: rgba(255, 176, 22, 0.22) !important;
+	border: 1px solid rgba(255, 176, 22, 0.65) !important;
+	color: #fdb52a !important;
+	animation: amaNeedsHumanBlink 1.7s ease-in-out infinite !important;
+}
+
+.ama-pill.ama-blink-tab {
+	border-color: rgba(255, 176, 22, 0.75) !important;
+	background: rgba(255, 176, 22, 0.14) !important;
+	color: #fdb52a !important;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	animation: amaNeedsHumanBlink 1.8s ease-in-out infinite !important;
+}
+
+html.ama-theme-light .ama-pill.ama-blink-tab,
+html.ama-theme-light .ama-sidebar-badge.badge-warning {
+	color: #b45309 !important;
+	background: rgba(245, 158, 11, 0.18) !important;
+	border-color: #f59e0b !important;
+}
+
+.ama-blink-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #ffb016;
+	display: inline-block;
+	flex-shrink: 0;
+}
+
+/* Catalog & AI Train 3-Tab Switcher */
+.ama-studio-tabs {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	padding: 6px;
+	background: var(--dd-n600, #0b1739);
+	border: 1px solid var(--dd-border-soft, rgba(52, 59, 79, 0.75));
+	border-radius: 10px;
+	margin-bottom: 4px;
+}
+
+.ama-studio-tab-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	height: 36px;
+	padding: 0 16px;
+	border-radius: 7px;
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--dd-n400, #aeb9e1);
+	font-family: var(--ama-font);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.16s ease;
+}
+
+.ama-studio-tab-btn:hover {
+	color: var(--dd-n100, #ffffff);
+	background: var(--dd-n700, #0a1330);
+}
+
+.ama-studio-tab-btn.active {
+	background: linear-gradient(128.49deg, #cb3cff 19.86%, #7f25fb 68.34%) !important;
+	color: #ffffff !important;
+	box-shadow: 0 4px 14px rgba(203, 60, 255, 0.28);
+}
+
+html.ama-theme-light .ama-studio-tabs {
+	background: #ffffff;
+	border-color: #e2e8f0;
+}
+
+html.ama-theme-light .ama-studio-tab-btn {
+	color: #475569;
+}
+
+html.ama-theme-light .ama-studio-tab-btn:hover {
+	background: #f1f5f9;
+	color: #0f172a;
+}
+
+/* ==========================================================================
+   WHITE-LABEL SITE LOGO & ANIMATED PULSE COLLAPSE/EXPAND BUTTON
+   ========================================================================== */
+.ama-app-shell .ama-brand-name {
+	max-width: 155px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ama-app-shell .ama-brand-logo.has-site-logo {
+	border-radius: 8px;
+	overflow: hidden;
+	border: 1px solid var(--dd-border-soft);
+	background: var(--dd-n700);
+}
+
+@keyframes amaCollapsePulse {
+	0%, 100% {
+		box-shadow: 0 0 0 0 rgba(203, 60, 255, 0.42);
+		border-color: rgba(203, 60, 255, 0.45);
+	}
+	50% {
+		box-shadow: 0 0 0 6px rgba(203, 60, 255, 0);
+		border-color: rgba(0, 194, 255, 0.55);
+	}
+}
+
+.ama-app-shell .ama-sidebar-collapse-btn.ama-collapse-pulse {
+	width: 32px !important;
+	height: 32px !important;
+	border-radius: 8px !important;
+	background: var(--dd-n700, #0a1330) !important;
+	border: 1px solid rgba(203, 60, 255, 0.42) !important;
+	color: var(--dd-n100, #ffffff) !important;
+	animation: amaCollapsePulse 2.4s ease-in-out infinite;
+	transition: transform 0.2s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.ama-app-shell .ama-sidebar-collapse-btn.ama-collapse-pulse:hover {
+	animation: none;
+	background: linear-gradient(128.49deg, #cb3cff 19.86%, #7f25fb 68.34%) !important;
+	border-color: transparent !important;
+	color: #ffffff !important;
+	transform: scale(1.06);
+}
+
+.ama-app-shell .ama-collapse-arrow {
+	transform-origin: 9.6px 8px;
+	transition: transform 0.22s ease;
+}
+
+.ama-app-shell.is-collapsed .ama-collapse-arrow {
+	transform: rotate(180deg);
+}
+
+html.ama-theme-light .ama-app-shell .ama-sidebar-collapse-btn.ama-collapse-pulse {
+	background: #f5f3ff !important;
+	border-color: rgba(127, 37, 251, 0.45) !important;
+	color: #5b21b6 !important;
+}
+
+/* ==========================================================================
+   PRINT / SAVE-AS-PDF DOCUMENTATION STYLES
+   ========================================================================== */
+@media print {
+	html,
+	body.ama-standalone-body {
+		background: #ffffff !important;
+		color: #111827 !important;
+		overflow: visible !important;
+	}
+	.ama-sidebar,
+	.ama-topbar,
+	.ama-live-bubble,
+	.ama-live-banner,
+	.ama-mini-chat-popup,
+	.ama-theme-modal-backdrop {
+		display: none !important;
+	}
+	.ama-app-shell .ama-main-canvas {
+		margin-left: 0 !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		padding-top: 0 !important;
+	}
+	.ama-doc-print-header {
+		display: block !important;
+		margin-bottom: 18px;
+	}
+	.ama-doc-print-header h1 {
+		color: #111827 !important;
+		font-size: 22px !important;
+		margin: 0 0 6px 0 !important;
+	}
+	.ama-doc-print-header p {
+		color: #374151 !important;
+		font-size: 13px !important;
+		margin: 0 0 12px 0 !important;
+	}
+	.ama-doc-grid {
+		display: block !important;
+	}
+	.ama-app-shell .ama-card {
+		background: #ffffff !important;
+		border: 1px solid #d1d5db !important;
+		box-shadow: none !important;
+		color: #111827 !important;
+		page-break-inside: avoid;
+		margin-bottom: 14px !important;
+	}
+	.ama-app-shell .ama-card h2,
+	.ama-app-shell .ama-card strong,
+	.ama-app-shell .ama-check-list li,
+	.ama-app-shell .ama-step-list li {
+		color: #111827 !important;
+	}
+	.ama-app-shell code {
+		background: #f3f4f6 !important;
+		color: #1f2937 !important;
+		border: 1px solid #d1d5db !important;
+	}
+}
+
+/* ==========================================================================
+   DRESS CATALOG 2-COLUMN SPLIT & DARK/LIGHT UPLOAD DROPZONE
+   ========================================================================== */
+.ama-catalog-split {
+	display: grid;
+	grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+}
+
+.ama-form-group-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+/* Fix White Image Upload Box in Dark Mode */
+.ama-app-shell .ama-dress-upload-box,
+.ama-app-shell .ama-multi-upload-box {
+	background: var(--dd-n700, #0a1330) !important;
+	border: 1.5px dashed rgba(154, 145, 251, 0.45) !important;
+	border-radius: 10px !important;
+	padding: 20px 16px !important;
+	color: var(--dd-n300, #e9eaf3) !important;
+	cursor: pointer;
+	transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ama-app-shell .ama-dress-upload-box:hover,
+.ama-app-shell .ama-multi-upload-box:hover {
+	background: #101d47 !important;
+	border-color: var(--dd-primary, #cb3cff) !important;
+	box-shadow: 0 0 0 3px rgba(203, 60, 255, 0.14) !important;
+}
+
+.ama-app-shell .ama-upload-placeholder {
+	color: var(--dd-n400, #aeb9e1) !important;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+
+.ama-app-shell .ama-upload-placeholder .dashicons {
+	color: var(--dd-primary, #cb3cff) !important;
+	font-size: 26px;
+	width: 26px;
+	height: 26px;
+}
+
+html.ama-theme-light .ama-app-shell .ama-dress-upload-box,
+html.ama-theme-light .ama-app-shell .ama-multi-upload-box {
+	background: #f8fafc !important;
+	border: 1.5px dashed #cbd5e1 !important;
+	color: #334155 !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-dress-upload-box:hover,
+html.ama-theme-light .ama-app-shell .ama-multi-upload-box:hover {
+	background: #f5f3ff !important;
+	border-color: #7f25fb !important;
+}
+
+html.ama-theme-light .ama-app-shell .ama-upload-placeholder {
+	color: #475569 !important;
+}
+
+@media (max-width: 1120px) {
+	.ama-catalog-split {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 560px) {
+	.ama-form-group-row {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ==========================================================================
+   SLEEK COMPACT SINGLE-LINE MOBILE TOPBAR (<= 768px)
+   Compact buttons in ONE row + Search icon expands dropdown input on tap.
+   ========================================================================== */
+@media (max-width: 768px) {
+	.ama-app-shell .ama-main-canvas {
+		padding-top: 94px !important;
+	}
+
+	.ama-app-shell .ama-topbar {
+		padding: 10px 12px !important;
+		gap: 8px !important;
+		flex-direction: column !important;
+		align-items: stretch !important;
+		position: fixed !important;
+	}
+
+	.ama-app-shell .ama-topbar-left {
+		gap: 10px !important;
+		width: 100%;
+		min-width: 0;
+	}
+
+	.ama-app-shell .ama-mobile-menu-btn {
+		width: 34px !important;
+		height: 34px !important;
+		flex-shrink: 0;
+	}
+
+	.ama-app-shell .ama-page-title {
+		font-size: 16px !important;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.ama-app-shell .ama-page-subtitle,
+	.ama-app-shell .ama-hide-info-btn {
+		display: none !important;
+	}
+
+	/* Force ALL actions into ONE single compact horizontal line */
+	.ama-app-shell .ama-topbar-actions {
+		width: 100% !important;
+		display: flex !important;
+		flex-direction: row !important;
+		flex-wrap: nowrap !important;
+		align-items: center !important;
+		justify-content: space-between !important;
+		gap: 6px !important;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+	}
+
+	.ama-app-shell .ama-topbar-actions::-webkit-scrollbar {
+		display: none;
+	}
+
+	.ama-app-shell .ama-topbar-page-actions {
+		display: flex !important;
+		flex-direction: row !important;
+		flex-wrap: nowrap !important;
+		align-items: center !important;
+		gap: 6px !important;
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.ama-app-shell .ama-topbar-actions .ama-btn,
+	.ama-app-shell .ama-topbar-actions .ama-live-pill,
+	.ama-app-shell .ama-topbar-page-actions .ama-pill {
+		height: 30px !important;
+		min-height: 30px !important;
+		padding: 0 9px !important;
+		font-size: 11px !important;
+		border-radius: 7px !important;
+		flex: 0 0 auto !important;
+		white-space: nowrap !important;
+		gap: 4px !important;
+	}
+
+	.ama-app-shell .ama-topbar-actions .ama-btn .dashicons {
+		font-size: 14px !important;
+		width: 14px !important;
+		height: 14px !important;
+		line-height: 14px !important;
+	}
+
+	/* Compact Theme Toggle Icon-Only on Mobile */
+	.ama-app-shell .ama-topbar-theme-wrap {
+		border-left: 1px solid var(--dd-border-soft) !important;
+		padding-left: 6px !important;
+		margin-left: 2px !important;
+		flex: 0 0 auto !important;
+	}
+
+	.ama-app-shell .ama-theme-toggle-btn {
+		width: 30px !important;
+		height: 30px !important;
+		padding: 0 !important;
+		justify-content: center !important;
+		border-radius: 7px !important;
+	}
+
+	.ama-app-shell .ama-theme-toggle-label {
+		display: none !important;
+	}
+
+	/* Collapse Topbar Search to Icon Button; Tap Reveals Dropdown Field */
+	.ama-app-shell .ama-topbar-search {
+		width: 30px !important;
+		height: 30px !important;
+		min-width: 30px !important;
+		flex: 0 0 auto !important;
+		background: var(--dd-n700, #0a1330);
+		border: 1px solid var(--dd-border-soft);
+		border-radius: 7px;
+		justify-content: center;
+		cursor: pointer;
+		position: static !important;
+	}
+
+	.ama-app-shell .ama-topbar-search .dashicons {
+		position: static !important;
+		font-size: 15px !important;
+		width: 15px !important;
+		height: 15px !important;
+		line-height: 15px !important;
+		color: var(--dd-n300, #e9eaf3) !important;
+		pointer-events: auto;
+	}
+
+	.ama-app-shell .ama-topbar-search input {
+		display: none !important;
+	}
+
+	.ama-app-shell .ama-topbar.is-mobile-search-open .ama-topbar-search input {
+		display: block !important;
+		position: fixed !important;
+		top: 90px !important;
+		left: 12px !important;
+		right: 12px !important;
+		width: calc(100vw - 24px) !important;
+		height: 38px !important;
+		padding: 0 14px !important;
+		z-index: 110 !important;
+		box-shadow: 0 12px 30px rgba(1, 5, 17, 0.55) !important;
+		border-color: var(--dd-primary) !important;
+	}
+
+	html.ama-theme-light .ama-app-shell .ama-topbar.is-mobile-search-open .ama-topbar-search input {
+		background: #ffffff !important;
+		color: #0f172a !important;
+		box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16) !important;
+	}
+
+	.ama-app-shell .ama-topbar.is-scrolled {
+		padding: 8px 12px !important;
+	}
+}
+
+/* ==========================================================================
+   MOBILE TOPBAR OVERRIDE FIX: Remove inherited width:100% so ALL icons fit
+   cleanly side-by-side on ONE single row (AI Live | Search | Simulate | Theme)
+   ========================================================================== */
+@media (max-width: 768px) {
+	.ama-app-shell .ama-topbar-actions {
+		justify-content: flex-start !important;
+		overflow: visible !important;
+	}
+
+	.ama-app-shell .ama-topbar-page-actions {
+		flex: 1 1 auto !important;
+		justify-content: flex-start !important;
+		overflow: visible !important;
+		gap: 6px !important;
+	}
+
+	.ama-app-shell .ama-topbar-page-actions .ama-live-pill,
+	.ama-app-shell .ama-topbar-page-actions .ama-btn,
+	.ama-app-shell .ama-topbar-page-actions .ama-pill,
+	.ama-app-shell .ama-topbar-actions .ama-live-pill,
+	.ama-app-shell .ama-topbar-actions .ama-btn {
+		width: auto !important;
+		min-width: 0 !important;
+		max-width: none !important;
+		flex: 0 0 auto !important;
+		height: 30px !important;
+		padding: 0 10px !important;
+		font-size: 11px !important;
+	}
+
+	.ama-app-shell .ama-topbar-search {
+		width: 30px !important;
+		min-width: 30px !important;
+		max-width: 30px !important;
+		height: 30px !important;
+		flex: 0 0 30px !important;
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+	}
+
+	.ama-app-shell .ama-topbar-theme-wrap {
+		margin-left: auto !important;
+		padding-left: 8px !important;
+		flex: 0 0 auto !important;
+		display: inline-flex !important;
+	}
+
+	.ama-app-shell .ama-theme-toggle-btn {
+		width: 30px !important;
+		min-width: 30px !important;
+		height: 30px !important;
+		flex: 0 0 30px !important;
+	}
+}
+
+/* ==========================================================================
+   SINGLE-LINE MOBILE HEADER ACROSS EVERY PLUGIN PAGE (<= 768px)
+   Saves vertical space: [Menu] [Title] ...... [AI Dot/Pill] [Icons] [Theme]
+   ========================================================================== */
+@media (max-width: 768px) {
+	.ama-app-shell .ama-main-canvas {
+		padding-top: 62px !important;
+	}
+
+	.ama-app-shell .ama-topbar {
+		flex-direction: row !important;
+		flex-wrap: nowrap !important;
+		align-items: center !important;
+		justify-content: space-between !important;
+		gap: 8px !important;
+		padding: 8px 10px !important;
+		height: 52px !important;
+		min-height: 52px !important;
+	}
+
+	.ama-app-shell .ama-topbar-left {
+		flex: 1 1 auto !important;
+		min-width: 0 !important;
+		width: auto !important;
+		gap: 8px !important;
+	}
+
+	.ama-app-shell .ama-topbar-title-wrap {
+		min-width: 0 !important;
+		flex: 1 1 auto !important;
+	}
+
+	.ama-app-shell .ama-page-title {
+		font-size: 14.5px !important;
+		line-height: 1.2 !important;
+		white-space: nowrap !important;
+		overflow: hidden !important;
+		text-overflow: ellipsis !important;
+	}
+
+	.ama-app-shell .ama-topbar-actions {
+		flex: 0 0 auto !important;
+		width: auto !important;
+		display: flex !important;
+		flex-wrap: nowrap !important;
+		align-items: center !important;
+		gap: 5px !important;
+	}
+
+	.ama-app-shell .ama-topbar-page-actions {
+		flex: 0 0 auto !important;
+		gap: 5px !important;
+	}
+
+	/* Make AI Live toggle ultra-compact pulsing dot pill on mobile */
+	.ama-app-shell .ama-topbar .ama-live-pill {
+		height: 28px !important;
+		min-height: 28px !important;
+		padding: 0 8px !important;
+		font-size: 10.5px !important;
+		border-radius: 99px !important;
+	}
+
+	/* Hide desktop-only verbose labels on compact mobile topbar buttons */
+	.ama-app-shell .ama-btn-label-desktop {
+		display: none !important;
+	}
+
+	.ama-app-shell .ama-topbar-actions .ama-btn,
+	.ama-app-shell .ama-topbar-page-actions .ama-pill {
+		height: 28px !important;
+		min-height: 28px !important;
+		padding: 0 8px !important;
+		font-size: 10.5px !important;
+	}
+
+	.ama-app-shell .ama-topbar-search,
+	.ama-app-shell .ama-theme-toggle-btn {
+		width: 28px !important;
+		min-width: 28px !important;
+		height: 28px !important;
+		flex: 0 0 28px !important;
+	}
+
+	.ama-app-shell .ama-topbar-theme-wrap {
+		padding-left: 5px !important;
+		margin-left: 0 !important;
+	}
+
+	.ama-app-shell .ama-topbar.is-mobile-search-open .ama-topbar-search input {
+		top: 58px !important;
+	}
+}
+
+/* ==========================================================================
+   COMPACT 2-COLUMN LABELED MOBILE TABLE CARDS (<= 768px)
+   Every .ama-modern-table row shows clear field labels & takes 65% less height.
+   ========================================================================== */
+@media (max-width: 768px) {
+	.ama-app-shell .ama-modern-table tbody tr {
+		display: grid !important;
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 6px 12px !important;
+		padding: 10px 12px !important;
+		margin-bottom: 10px !important;
+		border-radius: 10px !important;
+	}
+
+	.ama-app-shell .ama-modern-table tbody td {
+		display: flex !important;
+		align-items: center !important;
+		justify-content: space-between !important;
+		gap: 6px !important;
+		padding: 4px 0 !important;
+		font-size: 12px !important;
+		border-bottom: 1px dashed rgba(52, 59, 79, 0.35) !important;
+		min-width: 0 !important;
+	}
+
+	/* First cell (Date / Customer / Draft #) spans full width as crisp card title */
+	.ama-app-shell .ama-modern-table tbody td:first-child {
+		grid-column: 1 / -1 !important;
+		justify-content: flex-start !important;
+		flex-wrap: wrap !important;
+		padding: 0 0 6px 0 !important;
+		margin-bottom: 2px !important;
+		border-bottom: 1px solid rgba(52, 59, 79, 0.55) !important;
+	}
+
+	.ama-app-shell .ama-modern-table tbody td:first-child::before {
+		display: none !important;
+	}
+
+	/* Show crisp column label on every data cell */
+	.ama-app-shell .ama-modern-table tbody td::before {
+		content: attr(data-label);
+		font-size: 10px;
+		font-weight: 500;
+		color: var(--dd-n500, #7e89ac);
+		text-transform: uppercase;
+		letter-spacing: 0.03em;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		flex: 0 1 auto;
+	}
+
+	.ama-app-shell .ama-modern-table tbody td:last-child {
+		border-bottom: none !important;
+		padding-top: 4px !important;
+	}
+
+	html.ama-theme-light .ama-app-shell .ama-modern-table tbody td {
+		border-bottom-color: #e2e8f0 !important;
+	}
+
+	html.ama-theme-light .ama-app-shell .ama-modern-table tbody td:first-child {
+		border-bottom-color: #cbd5e1 !important;
+	}
+}
+
+/* Crisp vertical center separator for 2-column mobile table cards (<= 768px) */
+@media (max-width: 768px) {
+	.ama-app-shell .ama-modern-table tbody tr {
+		column-gap: 0 !important;
+	}
+
+	.ama-app-shell .ama-modern-table tbody td:not(:first-child):nth-child(even) {
+		padding-right: 12px !important;
+		border-right: 1px solid rgba(126, 137, 172, 0.28) !important;
+	}
+
+	.ama-app-shell .ama-modern-table tbody td:not(:first-child):nth-child(odd) {
+		padding-left: 12px !important;
+	}
+
+	html.ama-theme-light .ama-app-shell .ama-modern-table tbody td:not(:first-child):nth-child(even) {
+		border-right-color: #cbd5e1 !important;
+	}
+}
+
+/* Subtle dotted separators on mobile 2-column data cards (<= 768px) */
+@media (max-width: 768px) {
+	.ama-app-shell .ama-modern-table tbody td:not(:first-child):nth-child(even) {
+		border-right: 1px dotted rgba(174, 185, 225, 0.38) !important;
+	}
+
+	.ama-app-shell .ama-modern-table tbody td:not(:first-child) {
+		border-bottom: 1px dotted rgba(174, 185, 225, 0.25) !important;
+	}
+
+	html.ama-theme-light .ama-app-shell .ama-modern-table tbody td:not(:first-child):nth-child(even) {
+		border-right: 1px dotted #94a3b8 !important;
+	}
+
+	html.ama-theme-light .ama-app-shell .ama-modern-table tbody td:not(:first-child) {
+		border-bottom: 1px dotted #cbd5e1 !important;
+	}
+}
+
+/* ==========================================================================
+   FACEBOOK DESKTOP-STYLE 4-WINDOW SLIDING CHAT DOCK
+   ========================================================================== */
+.ama-chat-dock {
+	position: fixed;
+	right: 86px;
+	bottom: 0;
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: flex-end;
+	gap: 12px;
+	z-index: 99996;
+	pointer-events: none;
+	max-width: calc(100vw - 100px);
+}
+
+.ama-dock-win {
+	pointer-events: auto;
+	width: 320px;
+	height: 430px;
+	max-height: calc(100vh - 76px);
+	background: #0b1739;
+	border: 1px solid #343b4f;
+	border-bottom: none;
+	border-radius: 12px 12px 0 0;
+	box-shadow: 0 -6px 32px rgba(1, 5, 17, 0.58);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	font-family: var(--ama-font);
+	transition: height 0.2s ease, transform 0.2s ease;
+	flex-shrink: 0;
+}
+
+.ama-dock-win.is-minimized {
+	height: 48px !important;
+}
+
+.ama-dock-win.is-minimized .ama-dock-body,
+.ama-dock-win.is-minimized .ama-dock-composer {
+	display: none;
+}
+
+.ama-dock-header {
+	height: 48px;
+	min-height: 48px;
+	padding: 0 12px;
+	background: #081028;
+	border-bottom: 1px solid rgba(52, 59, 79, 0.65);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	cursor: pointer;
+}
+
+.ama-dock-user {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	min-width: 0;
+	flex: 1;
+}
+
+.ama-dock-avatar {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: linear-gradient(128.49deg, #cb3cff 19.86%, #7f25fb 68.34%);
+	color: #ffffff;
+	font-size: 11px;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.ama-dock-title-wrap {
+	min-width: 0;
+	flex: 1;
+}
+
+.ama-dock-name {
+	font-size: 13px;
+	font-weight: 600;
+	color: #ffffff;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ama-dock-sub {
+	font-size: 10.5px;
+	color: #7e89ac;
+	line-height: 1.15;
+}
+
+.ama-dock-actions {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	flex-shrink: 0;
+}
+
+.ama-dock-body {
+	flex: 1;
+	overflow-y: auto;
+	overflow-x: hidden;
+	padding: 12px 10px;
+	background: #081028;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(126, 137, 172, 0.35) transparent;
+}
+.ama-dock-body::-webkit-scrollbar {
+	width: 5px;
+}
+.ama-dock-body::-webkit-scrollbar-track {
+	background: transparent;
+}
+.ama-dock-body::-webkit-scrollbar-thumb {
+	background: rgba(126, 137, 172, 0.35);
+	border-radius: 99px;
+}
+.ama-dock-body::-webkit-scrollbar-thumb:hover {
+	background: rgba(126, 137, 172, 0.6);
+}
+
+.ama-dock-older-hint {
+	text-align: center;
+	font-size: 10.5px;
+	color: #7e89ac;
+	padding: 4px 0 8px;
+}
+
+.ama-dock-thread {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+}
+
+.ama-dock-thread .ama-mini-msg {
+	max-width: 84%;
+	padding: 8px 11px;
+	border-radius: 14px;
+	font-size: 12.5px;
+	line-height: 1.4;
+	word-break: break-word;
+}
+.ama-dock-thread .ama-mini-msg.mini-in {
+	align-self: flex-start;
+	background: #132046 !important;
+	color: #e9eaf3 !important;
+	border: 1px solid rgba(126, 137, 172, 0.22) !important;
+	border-bottom-left-radius: 4px;
+}
+.ama-dock-thread .ama-mini-msg.mini-out {
+	align-self: flex-end;
+	background: linear-gradient(128.49deg, #cb3cff 19.86%, #7f25fb 68.34%) !important;
+	color: #ffffff !important;
+	border: none !important;
+	border-bottom-right-radius: 4px;
+}
+.ama-dock-thread .ama-mini-msg.mini-human {
+	align-self: flex-end;
+	background: #182b52 !important;
+	color: #e9eaf3 !important;
+	border: 1px solid rgba(87, 195, 255, 0.35) !important;
+	border-bottom-right-radius: 4px;
+}
+.ama-dock-thread .ama-mini-msg.mini-system {
+	align-self: center;
+	max-width: 96%;
+	background: rgba(126, 137, 172, 0.14) !important;
+	color: #aeb9e1 !important;
+	border: 1px solid rgba(126, 137, 172, 0.24) !important;
+	border-radius: 10px;
+	font-size: 10.5px;
+	text-align: center;
+	padding: 5px 10px;
+}
+.ama-dock-thread .ama-mini-msg.has-media-only {
+	background: transparent !important;
+	border: none !important;
+	padding: 0 !important;
+}
+.ama-dock-thread .ama-chat-attachments {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.ama-dock-thread .ama-attachment-image img {
+	max-width: 210px;
+	max-height: 220px;
+	width: auto;
+	height: auto;
+	border-radius: 10px;
+	display: block;
+	object-fit: cover;
+}
+.ama-dock-thread .ama-attachment-video video,
+.ama-dock-thread .ama-attachment-audio audio {
+	max-width: 220px;
+	border-radius: 8px;
+	display: block;
+}
+
+.ama-dock-composer {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 10px;
+	background: #0b1739;
+	border-top: 1px solid rgba(52, 59, 79, 0.65);
+}
+
+.ama-dock-input {
+	flex: 1;
+	min-width: 0;
+	height: 36px !important;
+	padding: 0 14px !important;
+	border-radius: 99px !important;
+	background: #0a1330 !important;
+	border: 1px solid #343b4f !important;
+	color: #ffffff !important;
+	font-size: 12.5px !important;
+	font-family: var(--ama-font) !important;
+	outline: none !important;
+}
+
+.ama-dock-input:focus {
+	border-color: #cb3cff !important;
+}
+
+.ama-dock-send-btn {
+	height: 34px !important;
+	width: 34px !important;
+	padding: 0 !important;
+	border-radius: 50% !important;
+	flex-shrink: 0;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+/* Light Mode Dock */
+html.ama-theme-light .ama-dock-win {
+	background: #ffffff;
+	border-color: #cbd5e1;
+	box-shadow: 0 -6px 26px rgba(15, 23, 42, 0.16);
+}
+
+html.ama-theme-light .ama-dock-header {
+	background: #0f172a;
+	border-bottom-color: #1e293b;
+}
+
+html.ama-theme-light .ama-dock-body {
+	background: #f1f5f9;
+	scrollbar-color: rgba(100, 116, 139, 0.4) transparent;
+}
+html.ama-theme-light .ama-dock-thread .ama-mini-msg.mini-in {
+	background: #e2e8f0 !important;
+	color: #0f172a !important;
+	border-color: #cbd5e1 !important;
+}
+html.ama-theme-light .ama-dock-thread .ama-mini-msg.mini-human {
+	background: #dbeafe !important;
+	color: #1e3a8a !important;
+	border-color: #93c5fd !important;
+}
+html.ama-theme-light .ama-dock-thread .ama-mini-msg.mini-system {
+	background: #e2e8f0 !important;
+	color: #475569 !important;
+	border-color: #cbd5e1 !important;
+}
+
+html.ama-theme-light .ama-dock-composer {
+	background: #ffffff;
+	border-top-color: #e2e8f0;
+}
+
+html.ama-theme-light .ama-dock-input {
+	background: #f8fafc !important;
+	border-color: #cbd5e1 !important;
+	color: #0f172a !important;
+}
+
+/* Tablet: show up to 2 windows */
+@media (max-width: 1180px) {
+	.ama-dock-win {
+		width: 300px;
+	}
+	.ama-dock-win:nth-child(n+3) {
+		display: none !important;
+	}
+}
+
+/* Mobile: show newest active window neatly */
+@media (max-width: 768px) {
+	.ama-chat-dock {
+		right: 10px;
+		left: 10px;
+		max-width: calc(100vw - 20px);
+	}
+	.ama-dock-win {
+		width: 100%;
+		height: min(72vh, 460px);
+		border-radius: 14px 14px 0 0;
+	}
+	.ama-dock-win:not(:first-child) {
+		display: none !important;
+	}
+}

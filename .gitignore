@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+__MACOSX/
+*.zip
+*.log
+.env
+.env.*
+node_modules/
+vendor/
