@@ -16,10 +16,10 @@ $table_drafts = $wpdb->prefix . 'ama_order_drafts';
 $today_date = current_time( 'Y-m-d' );
 $yesterday  = gmdate( 'Y-m-d', strtotime( '-1 day', strtotime( $today_date ) ) );
 
-// Top Time Filter parameters
-$tf_mode = sanitize_key( $_GET['tf'] ?? 'all' );
-if ( ! in_array( $tf_mode, [ 'all', 'today', 'yesterday', '7d', '12d', '30d', 'custom' ], true ) ) {
-	$tf_mode = 'all';
+// Top Time Filter parameters (default: Today)
+$tf_mode = sanitize_key( $_GET['tf'] ?? 'today' );
+if ( ! in_array( $tf_mode, [ 'today', 'yesterday', '7d', '12d', '30d', 'all', 'custom' ], true ) ) {
+	$tf_mode = 'today';
 }
 $tf_from = sanitize_text_field( $_GET['tf_from'] ?? '' );
 $tf_to   = sanitize_text_field( $_GET['tf_to'] ?? '' );
@@ -296,12 +296,12 @@ AMA_Admin::render_shell_start(
 		<div class="ama-filter-pills" style="margin-top: 0;">
 			<?php
 			$tf_tabs = [
-				'all'       => __( 'All Time', 'ai-messenger-automation' ),
 				'today'     => __( 'Today', 'ai-messenger-automation' ),
 				'yesterday' => __( 'Yesterday', 'ai-messenger-automation' ),
 				'7d'        => __( '7 Days', 'ai-messenger-automation' ),
 				'12d'       => __( '12 Days', 'ai-messenger-automation' ),
 				'30d'       => __( '30 Days', 'ai-messenger-automation' ),
+				'all'       => __( 'All Time', 'ai-messenger-automation' ),
 			];
 			foreach ( $tf_tabs as $tk => $tlbl ) :
 				?>

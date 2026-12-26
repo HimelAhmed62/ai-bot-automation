@@ -18,9 +18,9 @@ $today     = current_time( 'Y-m-d' );
 $yesterday = gmdate( 'Y-m-d', strtotime( '-1 day', strtotime( $today ) ) );
 
 // Audience filter params
-$aud_mode = sanitize_key( $_GET['aud_mode'] ?? 'all' );
-if ( ! in_array( $aud_mode, [ 'all', 'today', 'yesterday', '3d', '7d', '30d', 'custom' ], true ) ) {
-	$aud_mode = 'all';
+$aud_mode = sanitize_key( $_GET['aud_mode'] ?? 'today' );
+if ( ! in_array( $aud_mode, [ 'today', 'yesterday', '3d', '7d', '30d', 'all', 'custom' ], true ) ) {
+	$aud_mode = 'today';
 }
 $aud_from = sanitize_text_field( $_GET['aud_from'] ?? '' );
 $aud_to   = sanitize_text_field( $_GET['aud_to'] ?? '' );
@@ -98,9 +98,9 @@ $offset      = ( $paged - 1 ) * $per_page;
 $page_rows   = array_slice( $filtered_non_ordered, $offset, $per_page );
 
 // Sent Broadcast History Filter (Date-wise counts ONLY — no repetitive message dump)
-$sent_mode = sanitize_key( $_GET['sent_mode'] ?? 'all' );
-if ( ! in_array( $sent_mode, [ 'all', 'today', 'yesterday', '7d', '30d', 'custom' ], true ) ) {
-	$sent_mode = 'all';
+$sent_mode = sanitize_key( $_GET['sent_mode'] ?? 'today' );
+if ( ! in_array( $sent_mode, [ 'today', 'yesterday', '7d', '30d', 'all', 'custom' ], true ) ) {
+	$sent_mode = 'today';
 }
 $sent_custom_date = sanitize_text_field( $_GET['sent_date'] ?? '' );
 if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $sent_custom_date ) ) {
@@ -283,11 +283,11 @@ AMA_Admin::render_shell_start(
 		<div class="ama-filter-pills" style="margin-top: 0;">
 			<?php
 			$sent_tabs = [
-				'all'       => __( 'All Time', 'ai-messenger-automation' ),
 				'today'     => __( 'Today', 'ai-messenger-automation' ),
 				'yesterday' => __( 'Yesterday', 'ai-messenger-automation' ),
 				'7d'        => __( 'Last 7 Days', 'ai-messenger-automation' ),
 				'30d'       => __( 'Last 30 Days', 'ai-messenger-automation' ),
+				'all'       => __( 'All Time', 'ai-messenger-automation' ),
 			];
 			foreach ( $sent_tabs as $k => $lbl ) :
 				$url = add_query_arg( [ 'sent_mode' => $k, 'sent_date' => '' ], $base_url );
@@ -465,12 +465,12 @@ AMA_Admin::render_shell_start(
 		<div class="ama-filter-pills" style="margin-top: 0;">
 			<?php
 			$aud_tabs = [
-				'all'       => __( 'All Dates', 'ai-messenger-automation' ),
 				'today'     => __( 'Today', 'ai-messenger-automation' ),
 				'yesterday' => __( 'Yesterday', 'ai-messenger-automation' ),
 				'3d'        => __( 'Last 3 Days', 'ai-messenger-automation' ),
 				'7d'        => __( 'Last 7 Days', 'ai-messenger-automation' ),
 				'30d'       => __( 'Last 30 Days', 'ai-messenger-automation' ),
+				'all'       => __( 'All Dates', 'ai-messenger-automation' ),
 			];
 			foreach ( $aud_tabs as $k => $lbl ) :
 				$url = add_query_arg( [ 'aud_mode' => $k, 'aud_from' => '', 'aud_to' => '', 'paged' => 1, 'sent_mode' => $sent_mode, 'sent_date' => $sent_custom_date ], $base_url );

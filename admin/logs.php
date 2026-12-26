@@ -13,7 +13,7 @@ $yesterday = gmdate( 'Y-m-d', strtotime( '-1 day', strtotime( $today ) ) );
 $category_filter = sanitize_key( $_GET['category'] ?? '' );
 $level_filter    = sanitize_key( $_GET['level'] ?? '' );
 $search          = sanitize_text_field( $_GET['s'] ?? '' );
-$day_filter      = sanitize_key( $_GET['day'] ?? 'all' );
+$day_filter      = sanitize_key( $_GET['day'] ?? 'today' );
 $date_from       = sanitize_text_field( $_GET['date_from'] ?? '' );
 $date_to         = sanitize_text_field( $_GET['date_to'] ?? '' );
 if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date_from ) ) {
@@ -81,11 +81,11 @@ AMA_Admin::render_shell_start(
 		<div class="ama-filter-pills" style="margin-top: 0; margin-bottom: 14px;">
 			<?php
 			$day_tabs = [
-				'all'       => __( 'All Days', 'ai-messenger-automation' ),
 				'today'     => __( 'Today', 'ai-messenger-automation' ),
 				'yesterday' => __( 'Yesterday', 'ai-messenger-automation' ),
 				'7d'        => __( 'Last 7 Days', 'ai-messenger-automation' ),
 				'30d'       => __( 'Last 30 Days', 'ai-messenger-automation' ),
+				'all'       => __( 'All Days', 'ai-messenger-automation' ),
 			];
 			foreach ( $day_tabs as $dk => $dlbl ) :
 				$durl = add_query_arg( [
