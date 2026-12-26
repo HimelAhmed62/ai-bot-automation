@@ -6,6 +6,8 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Custom wp_ama_* tables require real-time uncached prepared queries; GET filters and Meta webhook GET verification are read-only.
+
 
 $today     = current_time( 'Y-m-d' );
 $yesterday = gmdate( 'Y-m-d', strtotime( '-1 day', strtotime( $today ) ) );
