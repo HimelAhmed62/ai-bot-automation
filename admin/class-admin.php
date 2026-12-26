@@ -145,37 +145,28 @@ class AMA_Admin {
 			56
 		);
 
-		// Submenus
+		// Register sub-pages hidden from the WP sidebar hover flyout (all URLs & permissions remain valid inside the AI Bot portal).
 		add_submenu_page(
-			'ai-messenger-automation',
-			__( 'Dashboard - Ai Bot automation', 'ai-messenger-automation' ),
-			__( 'Dashboard', 'ai-messenger-automation' ),
-			$capability,
-			'ai-messenger-automation',
-			[ $this, 'render_dashboard_page' ]
-		);
-
-		add_submenu_page(
-			'ai-messenger-automation',
-			__( 'Conversations - Ai Bot automation', 'ai-messenger-automation' ),
-			__( 'Conversations', 'ai-messenger-automation' ),
+			null,
+			__( 'Conversations - AI Bot', 'ai-messenger-automation' ),
+			__( 'Live Inbox', 'ai-messenger-automation' ),
 			$capability,
 			'ama-conversations',
 			[ $this, 'render_conversations_page' ]
 		);
 
 		add_submenu_page(
-			'ai-messenger-automation',
-			__( 'Orders - Ai Bot automation', 'ai-messenger-automation' ),
-			__( 'Orders', 'ai-messenger-automation' ),
+			null,
+			__( 'Orders - AI Bot', 'ai-messenger-automation' ),
+			__( 'AI Orders', 'ai-messenger-automation' ),
 			$capability,
 			'ama-orders',
 			[ $this, 'render_orders_page' ]
 		);
 
 		add_submenu_page(
-			'ai-messenger-automation',
-			__( 'Analytics - Ai Bot automation', 'ai-messenger-automation' ),
+			null,
+			__( 'Analytics - AI Bot', 'ai-messenger-automation' ),
 			__( 'Analytics', 'ai-messenger-automation' ),
 			$capability,
 			'ama-analytics',
@@ -183,62 +174,62 @@ class AMA_Admin {
 		);
 
 		add_submenu_page(
-			'ai-messenger-automation',
-			__( 'Follow-up & Broadcast - Ai Bot automation', 'ai-messenger-automation' ),
-			__( 'Follow-up & Broadcast', 'ai-messenger-automation' ),
+			null,
+			__( 'Follow-up & Promo - AI Bot', 'ai-messenger-automation' ),
+			__( 'Follow-up & Promo', 'ai-messenger-automation' ),
 			$capability,
 			'ama-campaigns',
 			[ $this, 'render_campaigns_page' ]
 		);
 
 		add_submenu_page(
-			'ai-messenger-automation',
-			__( 'Facebook Connection - Ai Bot automation', 'ai-messenger-automation' ),
-			__( 'Facebook Connection', 'ai-messenger-automation' ),
+			null,
+			__( 'Facebook & Webhooks - AI Bot', 'ai-messenger-automation' ),
+			__( 'Facebook & Webhooks', 'ai-messenger-automation' ),
 			$capability,
 			'ama-facebook-settings',
 			[ $this, 'render_facebook_settings_page' ]
 		);
 
 		add_submenu_page(
-			'ai-messenger-automation',
-			__( 'AI Settings - Ai Bot automation', 'ai-messenger-automation' ),
-			__( 'AI Settings', 'ai-messenger-automation' ),
+			null,
+			__( 'AI Engine - AI Bot', 'ai-messenger-automation' ),
+			__( 'AI Engine', 'ai-messenger-automation' ),
 			$capability,
 			'ama-ai-settings',
 			[ $this, 'render_ai_settings_page' ]
 		);
 
 		add_submenu_page(
-			'ai-messenger-automation',
-			__( 'Catalog & AI Train - Ai Bot automation', 'ai-messenger-automation' ),
-			__( 'Dress Catalog', 'ai-messenger-automation' ),
+			null,
+			__( 'Catalog & AI Train - AI Bot', 'ai-messenger-automation' ),
+			__( 'Catalog & AI Train', 'ai-messenger-automation' ),
 			$capability,
 			'ama-dress-catalog',
 			[ $this, 'render_dress_catalog_page' ]
 		);
 
 		add_submenu_page(
-			'ai-messenger-automation',
-			__( 'Order Settings - Ai Bot automation', 'ai-messenger-automation' ),
-			__( 'Order Settings', 'ai-messenger-automation' ),
+			null,
+			__( 'Order Rules - AI Bot', 'ai-messenger-automation' ),
+			__( 'Order Rules', 'ai-messenger-automation' ),
 			$capability,
 			'ama-order-settings',
 			[ $this, 'render_order_settings_page' ]
 		);
 
 		add_submenu_page(
-			'ai-messenger-automation',
-			__( 'Logs - Ai Bot automation', 'ai-messenger-automation' ),
-			__( 'Logs', 'ai-messenger-automation' ),
+			null,
+			__( 'System Logs - AI Bot', 'ai-messenger-automation' ),
+			__( 'System Logs', 'ai-messenger-automation' ),
 			$capability,
 			'ama-logs',
 			[ $this, 'render_logs_page' ]
 		);
 
 		add_submenu_page(
-			'ai-messenger-automation',
-			__( 'Documentation - Ai Bot automation', 'ai-messenger-automation' ),
+			null,
+			__( 'Help & Documentation - AI Bot', 'ai-messenger-automation' ),
 			__( 'Help & Docs', 'ai-messenger-automation' ),
 			$capability,
 			'ama-documentation',
