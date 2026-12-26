@@ -1903,10 +1903,18 @@ jQuery(document).ready(function ($) {
 					}
 				}
 
-				// Instantly update sidebar Live Inbox badge (24h blinking alert)
+				// Instantly update sidebar Live Inbox badge (24h blinking alert) & WP Admin Bar badge
 				if (res.data.sidebar) {
 					var sbNh = parseInt(res.data.sidebar.needs_human_count || 0, 10);
 					var sbConv = parseInt(res.data.sidebar.conv_count || 0, 10);
+					var $abBadge = $('#ama-ab-nh-badge');
+					if ($abBadge.length) {
+						if (sbNh > 0) {
+							$abBadge.text(sbNh + '!').addClass('ama-blink-alert').css('display', 'inline-flex');
+						} else {
+							$abBadge.removeClass('ama-blink-alert').hide();
+						}
+					}
 					var $navLink = $('.ama-sidebar-link[data-nav-key="conversations"]');
 					if ($navLink.length) {
 						var $sbBadge = $navLink.find('.ama-sidebar-badge');

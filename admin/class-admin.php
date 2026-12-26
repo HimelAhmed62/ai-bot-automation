@@ -14,6 +14,7 @@ class AMA_Admin {
 	 */
 	public function init(): void {
 		add_action( 'admin_menu', [ $this, 'register_admin_menus' ] );
+		add_action( 'admin_bar_menu', [ $this, 'register_admin_bar_item' ], 85 );
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_assets' ] );
 		add_action( 'admin_init', [ $this, 'maybe_render_standalone_portal' ], 20 );
 		add_action( 'admin_footer', [ __CLASS__, 'render_global_chat_widget' ] );
@@ -49,6 +50,82 @@ class AMA_Admin {
 		add_action( 'wp_ajax_ama_check_new_messages', [ $this, 'ajax_check_new_messages' ] );
 		add_action( 'wp_ajax_ama_mark_all_read', [ $this, 'ajax_mark_all_read' ] );
 		add_action( 'wp_ajax_ama_sync_wc_catalog', [ $this, 'ajax_sync_wc_catalog' ] );
+	}
+
+	/**
+	 * Register Chatbot icon & quick menu in the WordPress top Admin Bar (right after "+ New").
+	 *
+	 * @param \WP_Admin_Bar $wp_admin_bar
+	 */
+	public function register_admin_bar_item( $wp_admin_bar ): void {
+		if ( ! is_admin_bar_showing() || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		global $wpdb;
+		$table_conv        = $wpdb->prefix . 'ama_conversations';
+		$needs_human_count = 0;
+
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_conv ) ) === $table_conv ) {
+			$since_24h         = gmdate( 'Y-m-d H:i:s', current_time( 'timestamp' ) - DAY_IN_SECONDS );
+			$cleared_at        = (string) get_option( 'ama_sidebar_badges_cleared_at', '' );
+			$badge_since       = ( $cleared_at && $cleared_at > $since_24h ) ? $cleared_at : $since_24h;
+			$needs_human_count = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM {$table_conv} WHERE human_takeover = 1 AND current_state = 'HUMAN_HANDOVER' AND COALESCE(last_message_at, updated_at) >= %s",
+					$badge_since
+				)
+			);
+		}
+
+		$badge_html = $needs_human_count > 0
+			? sprintf( '<span id="ama-ab-nh-badge" class="ama-ab-badge ama-blink-alert">%d!</span>', $needs_human_count )
+			: '<span id="ama-ab-nh-badge" class="ama-ab-badge" style="display:none;">0</span>';
+
+		$title = sprintf(
+			'<span class="ab-icon dashicons dashicons-format-chat ama-ab-chat-icon" aria-hidden="true"></span><span class="ab-label">%s</span>%s',
+			esc_html__( 'AI Bot', 'ai-messenger-automation' ),
+			$badge_html
+		);
+
+		$wp_admin_bar->add_node( [
+			'id'    => 'ama-chatbot-topbar',
+			'title' => $title,
+			'href'  => admin_url( 'admin.php?page=ai-messenger-automation' ),
+			'meta'  => [
+				'title' => __( 'Open AI Bot Dashboard', 'ai-messenger-automation' ),
+			],
+		] );
+
+		$wp_admin_bar->add_node( [
+			'parent' => 'ama-chatbot-topbar',
+			'id'     => 'ama-chatbot-inbox',
+			'title'  => $needs_human_count > 0
+				? sprintf( esc_html__( 'Live Inbox (%d Needs Human)', 'ai-messenger-automation' ), $needs_human_count )
+				: esc_html__( 'Live Inbox', 'ai-messenger-automation' ),
+			'href'   => admin_url( 'admin.php?page=ama-conversations' ),
+		] );
+
+		$wp_admin_bar->add_node( [
+			'parent' => 'ama-chatbot-topbar',
+			'id'     => 'ama-chatbot-orders',
+			'title'  => esc_html__( 'AI Orders', 'ai-messenger-automation' ),
+			'href'   => admin_url( 'admin.php?page=ama-orders' ),
+		] );
+
+		$wp_admin_bar->add_node( [
+			'parent' => 'ama-chatbot-topbar',
+			'id'     => 'ama-chatbot-catalog',
+			'title'  => esc_html__( 'Catalog & AI Train', 'ai-messenger-automation' ),
+			'href'   => admin_url( 'admin.php?page=ama-dress-catalog' ),
+		] );
+
+		$wp_admin_bar->add_node( [
+			'parent' => 'ama-chatbot-topbar',
+			'id'     => 'ama-chatbot-settings',
+			'title'  => esc_html__( 'AI Engine', 'ai-messenger-automation' ),
+			'href'   => admin_url( 'admin.php?page=ama-ai-settings' ),
+		] );
 	}
 
 	/**

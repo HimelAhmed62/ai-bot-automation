@@ -4674,6 +4674,32 @@ html.ama-theme-light .ama-dock-input {
 	}
 }
 
+/* WordPress Admin Bar Chatbot Shortcut */
+#wpadminbar #wp-admin-bar-ama-chatbot-topbar > .ab-item {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 5px !important;
+}
+#wpadminbar #wp-admin-bar-ama-chatbot-topbar .ama-ab-chat-icon:before {
+	color: #cb3cff !important;
+	top: 2px !important;
+}
+#wpadminbar #wp-admin-bar-ama-chatbot-topbar .ama-ab-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 16px;
+	padding: 0 5px;
+	border-radius: 99px;
+	background: #fdb52a;
+	color: #081028;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1;
+	margin-left: 2px;
+}
+
 /* Mobile: show newest active window neatly */
 @media (max-width: 768px) {
 	.ama-chat-dock {
